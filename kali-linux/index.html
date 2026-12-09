@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23ef3b2c'/%3E%3Cpath d='M20 14v36M20 32l22-18M20 32l22 18' fill='none' stroke='white' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://kvdb.io https://ipapi.co https://ipwho.is https://api.qrserver.com; base-uri 'self'; form-action 'self'">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="quiz.css">
@@ -196,9 +196,21 @@
             </div>
           </div>
           <div style="text-align:center;">
-            <a href="wallpaper-phone.png" download aria-label="Phone wallpaper">
-              <img src="wallpaper-phone.png" alt="Kali Linux phone wallpaper" loading="lazy" style="width:100%;max-width:250px;border-radius:20px;border:1px solid var(--line,#2a2a2a);box-shadow:0 16px 40px rgba(0,0,0,.45);">
-            </a>
+          <div class="phone" role="img" aria-label="Kali Linux telefon foni">
+            <div class="phone__screen">
+              <span class="phone__island"></span>
+              <div class="phone__status"><span>9:41</span><span class="phone__status-right"><i class="phone__sig"></i><i class="phone__batt"></i></span></div>
+              <div class="phone__clock"><strong>9:41</strong><span>Kali Linux</span></div>
+              <div class="phone__lock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <span data-i18n="mobileSwipe">Ochish uchun suring</span>
+              </div>
+              <span class="phone__bar"></span>
+            </div>
+            <span class="phone__btn phone__btn--mute"></span>
+            <span class="phone__btn phone__btn--vol"></span>
+            <span class="phone__btn phone__btn--power"></span>
+          </div>
             <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
               <a class="btn btn--red btn--sm" href="wallpaper-phone.png" download data-i18n="mobileWallPhone">Telefon (1080x1920)</a>
               <a class="btn btn--ghost btn--sm" href="wallpaper-desktop.png" download data-i18n="mobileWallDesktop">Desktop (1920x1080)</a>
