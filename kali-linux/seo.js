@@ -168,7 +168,19 @@
             name: siteName,
             description: description,
             url: base,
-            inLanguage: 'uz'
+            inLanguage: 'uz',
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: { '@type': 'EntryPoint', urlTemplate: base + 'index.html?q={search_term_string}' },
+              'query-input': 'required name=search_term_string'
+            }
+          },
+          {
+            '@type': 'Organization',
+            '@id': base + '#org',
+            name: siteName,
+            url: base,
+            logo: base + 'icons/icon.svg'
           },
           {
             '@type': 'BreadcrumbList',

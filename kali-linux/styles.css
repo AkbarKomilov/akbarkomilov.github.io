@@ -1917,3 +1917,15 @@ body::after { z-index: -1 !important; mix-blend-mode: normal !important; opacity
 .phone__btn--vol { left:-3px; top:112px; height:40px; box-shadow:0 50px 0 #202020; }
 .phone__btn--mute { left:-3px; top:78px; height:18px; }
 @media (max-width: 900px) { .phone { width: 218px; } }
+
+/* ---------- POWER PACK: scroll progress, to-top, offline, error toast ---------- */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 600; pointer-events: none; background: transparent; }
+.scroll-progress__fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--red-2)); box-shadow: 0 0 12px rgba(239,59,44,.6); }
+.net-banner { position: fixed; left: 50%; bottom: 18px; z-index: 590; transform: translate(-50%, 20px); background: #3a2a05; border: 1px solid #7a5b10; color: #ffd27a; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; visibility: hidden; transition: .25s; max-width: 92vw; text-align: center; }
+.net-banner.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.err-toast { position: fixed; left: 50%; top: 18px; z-index: 610; display: flex; align-items: center; gap: 10px; background: #2a0f0d; border: 1px solid #6b2320; color: #ffb4ad; padding: 10px 14px; border-radius: 12px; font-size: 13px; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translate(-50%, -20px); transition: .25s; max-width: 94vw; }
+.err-toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.err-toast strong { color: #fff; white-space: nowrap; }
+.err-toast button { background: none; border: 0; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+@media (max-width: 560px) { .net-banner { bottom: 62px; } }
+@media print { .scroll-progress, .net-banner, .err-toast { display: none !important; } }
