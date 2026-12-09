@@ -1,7 +1,7 @@
 /* Kali Linux — offline service worker. Shaxsiy ma'lumot yig'maydi. */
 'use strict';
 
-var CACHE = 'kali-linux-v23';
+var CACHE = 'kali-linux-v24';
 var ASSETS = [
   './index.html',
   './cheatsheet.html',
@@ -75,7 +75,6 @@ var ASSETS = [
   './og-exam.png',
   './og-tools.png',
   './og-command.png',
-  './mobile.html',
   './og-mobile.png',
   './wallpaper-phone.png',
   './wallpaper-desktop.png'

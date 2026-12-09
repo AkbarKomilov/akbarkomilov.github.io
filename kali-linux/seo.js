@@ -8,7 +8,6 @@
     cheatsheet: { file: 'cheatsheet.html', key: 'navCheat', label: 'Tez yordam' },
     learn:      { file: 'learn.html',      key: 'navLearn', label: "O'rganish rejasi" },
     lab:        { file: 'lab.html',        key: 'navLab',   label: 'Laboratoriya' },
-    mobile:     { file: 'mobile.html',     key: 'navMobile',label: 'Mobile' },
     all:        { file: 'all.html',        key: '',         label: 'Barcha sahifalar' },
   };
 
