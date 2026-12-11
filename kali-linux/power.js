@@ -49,28 +49,6 @@
   var closeBtn = toast.querySelector('button');
   closeBtn.addEventListener('click', function () { toast.classList.remove('is-visible'); });
 
-  var errorShown = false;
-  function showError() {
-    if (errorShown) return;
-    errorShown = true;
-    toast.classList.add('is-visible');
-  }
-
-  window.addEventListener('error', function (event) {
-    var message = (event && event.message) || '';
-    if (!message) return;
-    if (/ResizeObserver|Script error|AbortError/i.test(message)) return;
-    showError();
-  });
-
-  window.addEventListener('unhandledrejection', function (event) {
-    var reason = event && event.reason;
-    var message = (reason && reason.message) || '';
-    if (!message) return;
-    if (/AbortError|NetworkError|Failed to fetch|The operation was aborted/i.test(message)) return;
-    showError();
-  });
-
   /* 5. Scroll handler */
   var ticking = false;
 
@@ -81,9 +59,6 @@
     var y = window.scrollY || doc.scrollTop || 0;
     var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
     fill.style.width = pct + '%';
-    var show = y > 600;
-    top.classList.toggle('is-visible', show);
-    top.tabIndex = show ? 0 : -1;
   }
 
   function onScroll() {
@@ -104,4 +79,29 @@
   window.addEventListener('online', net);
   window.addEventListener('offline', net);
   net();
+
+  /* 5. Escape: qidiruv maydonini tozalash (barcha sahifalarda) */
+  function inDialog(node) {
+    for (var el = node; el && el !== document.body; el = el.parentElement) {
+      if (el.tagName === 'DIALOG' && el.open) return true;
+      if (el.getAttribute && (el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true')) {
+        if (!el.hidden && el.getAttribute('aria-hidden') !== 'true') return true;
+      }
+    }
+    return false;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var node = e.target;
+    if (!node || node.tagName !== 'INPUT') return;
+    var type = (node.getAttribute('type') || 'text').toLowerCase();
+    if (['checkbox', 'radio', 'range', 'button', 'submit', 'file'].indexOf(type) !== -1) return;
+    if (!node.value || inDialog(node)) return;
+    node.value = '';
+    try {
+      node.dispatchEvent(new Event('input', { bubbles: true }));
+      node.dispatchEvent(new Event('change', { bubbles: true }));
+    } catch (err) {}
+  }, true);
 })();

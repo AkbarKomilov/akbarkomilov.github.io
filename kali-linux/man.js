@@ -614,7 +614,10 @@
     } catch (e) { /* no-op */ }
   }
 
+  var labelsReady = false;
   function initI18nLabels() {
+    if (labelsReady) return;
+    labelsReady = true;
     try {
       // If global I18N exists, add our keys so data-i18n elements on command.html get translated
       if (window.I18N && window.I18N.dict) {

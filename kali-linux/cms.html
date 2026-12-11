@@ -48,11 +48,11 @@
 
   <main class="container" id="main">
     <section class="hub-hero">
-      <h1>GitHub bilan tahrirlash</h1>
-      <p>GitHub bilan kiring, buyruqlarni to'g'ridan-to'g'ri repo'da tahrirlang. Har bir o'zgartirish PR yaratadi. <span lang="en">Sign in with GitHub — edit, review, deploy.</span> <span lang="ru">Правки идут через pull request в репозитории.</span></p>
+      <h1 data-i18n="cmsTitle">GitHub bilan tahrirlash</h1>
+      <p data-i18n="cmsHero">GitHub bilan kiring, buyruqlarni to'g'ridan-to'g'ri repo'da tahrirlang. Har bir o'zgartirish PR yaratadi. <span lang="en">Sign in with GitHub — edit, review, deploy.</span> <span lang="ru">Правки идут через pull request в репозитории.</span></p>
     </section>
 
-    <p id="cms-error" class="hub-note" hidden>Decap CMS yuklanmadi. Internet ulanishini tekshiring yoki sahifani qayta yuklang. <span lang="en">Could not load Decap CMS — check your connection and reload.</span></p>
+    <p id="cms-error" class="hub-note" data-i18n="cmsError" hidden>Decap CMS yuklanmadi. Internet ulanishini tekshiring yoki sahifani qayta yuklang. <span lang="en">Could not load Decap CMS — check your connection and reload.</span></p>
     <div id="nc-root"></div>
   </main>
 
@@ -64,6 +64,8 @@
   </footer>
 
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js" onerror="document.getElementById('cms-error').hidden = false;"></script>
+  <script src="i18n.js?v=20"></script>
+  <script src="common.js"></script>
   <script src="stats-plus.js"></script>
   <script src="dock.js"></script>
   <script src="goals.js"></script>
