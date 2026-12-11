@@ -86,7 +86,15 @@
 
   function t(key) {
     var l = lang();
-    return (DICT[l] && DICT[l][key]) || (DICT.uz[key]) || key;
+    if (DICT[l] && DICT[l][key]) return DICT[l][key];
+    if (DICT.uz[key]) return DICT.uz[key];
+    try {
+      if (window.I18N && typeof window.I18N.t === 'function') {
+        var v = window.I18N.t(key);
+        if (v && v !== key) return v;
+      }
+    } catch (e) {}
+    return key;
   }
 
   function esc(s) {
@@ -353,12 +361,58 @@
     return false;
   }
 
+  var DANGEROUS = {rm:1,rmdir:1,dd:1,mkfs:1,fdisk:1,parted:1,mount:1,umount:1,chmod:1,chown:1,kill:1,killall:1,pkill:1,systemctl:1,service:1,shutdown:1,reboot:1,iptables:1,ufw:1,useradd:1,usermod:1,passwd:1,visudo:1,crontab:1,hydra:1,sqlmap:1,msfconsole:1,aircrack:1,airmon:1};
+  function dangerLevel(cmd) {
+    if (!cmd) return '';
+    if (DANGEROUS[cmd.id] || DANGEROUS[cmd.name]) return 'danger';
+    if ((cmd.category || '') === 'pentest' || (cmd.category || '') === 'network') return 'warn';
+    return '';
+  }
+  function dangerNote(cmd) {
+    var level = dangerLevel(cmd);
+    if (level === 'danger') return t('dangerHigh');
+    if (level === 'warn') return t('dangerMid');
+    return '';
+  }
+  function similarCommands(cmd, limit) {
+    var all = commands();
+    var baseTags = (cmd.tags || []).map(function (x) { return String(x).toLowerCase(); });
+    var scored = [];
+    for (var i = 0; i < all.length; i++) {
+      var x = all[i];
+      if (!x || x.id === cmd.id) continue;
+      var s = 0;
+      if (x.category === cmd.category) s += 3;
+      var xt = (x.tags || []).map(function (v) { return String(v).toLowerCase(); });
+      for (var j = 0; j < baseTags.length; j++) { if (xt.indexOf(baseTags[j]) !== -1) s += 2; }
+      if (s > 0) scored.push({ c: x, s: s });
+    }
+    scored.sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); });
+    var out = [];
+    for (var k = 0; k < scored.length && out.length < (limit || 6); k++) out.push(scored[k].c);
+    return out;
+  }
+  function renderRelated(cmd) {
+    var rel = similarCommands(cmd, 6);
+    if (!rel.length) return '';
+    var html = '<div class="man-related">';
+    for (var i = 0; i < rel.length; i++) {
+      var r = rel[i];
+      html += '<a class="man-related-chip" href="' + esc(commandUrl(r.id)) + '"><code>' + esc(r.name) + '</code><span>' + esc(local(r.desc)) + '</span></a>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   function renderCommand(container, cmd) {
     var cat = catById(cmd.category);
     var syntax = cmd.syntax || cmd.name || '';
     var opts = Array.isArray(cmd.options) ? cmd.options : [];
     var exs = Array.isArray(cmd.examples) ? cmd.examples : [];
     var seeAlso = renderSeeAlso(cmd);
+    var dLevel = dangerLevel(cmd);
+    var dNote = dangerNote(cmd);
+    var related = renderRelated(cmd);
 
     var html = '';
     html += '<header class="man-head">';
@@ -370,6 +424,10 @@
     html += '<button type="button" class="btn btn--ghost btn--sm" data-copy="' + esc(syntax) + '">' + esc(t('manCopy')) + '</button>';
     html += '</div>';
     html += '</header>';
+
+    if (dNote) {
+      html += '<div class="danger-note danger-note--' + esc(dLevel) + '" role="note"><strong>' + esc(t('dangerTitle')) + ':</strong> ' + esc(dNote) + '</div>';
+    }
 
     html += section('manName', function () {
       return '<div class="man-block"><span class="man-name-cmd">' + esc(cmd.name) + '</span> — ' + esc(local(cmd.desc)) + '</div>';
@@ -422,9 +480,15 @@
       return '<div class="man-block"><p><span class="man-cat-badge">' + esc(c.icon || '') + ' ' + esc(c[lang()] || c.uz || cmd.category || '') + '</span></p></div>';
     });
 
-    html += section('manSeeAlso', function () {
-      return '<div class="man-block">' + (seeAlso || '<p class="man-muted">—</p>') + '</div>';
-    });
+    if (related) {
+      html += section('manSeeAlso', function () {
+        return '<div class="man-block">' + related + (seeAlso ? '<div style="margin-top:10px">' + seeAlso + '</div>' : '') + '</div>';
+      });
+    } else {
+      html += section('manSeeAlso', function () {
+        return '<div class="man-block">' + (seeAlso || '<p class="man-muted">—</p>') + '</div>';
+      });
+    }
 
     container.innerHTML = html;
   }

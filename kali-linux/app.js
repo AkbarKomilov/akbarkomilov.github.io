@@ -603,18 +603,50 @@
     syncBodyLock();
     restoreFocus();
   }
+  function palettePages() {
+    return [
+      { id:'__page_progress', name:t('navProgress'), desc:t('dashSub'), href:'#progress', icon:'PR' },
+      { id:'__page_cheat', name:t('navCheat'), desc:'Cheatsheet', href:'cheatsheet.html', icon:'CH' },
+      { id:'__page_learn', name:t('navLearn'), desc:'Learning path', href:'learn.html', icon:'LR' },
+      { id:'__page_lab', name:t('navLab'), desc:'Lab', href:'lab.html', icon:'LB' },
+      { id:'__page_flash', name:t('navFlash'), desc:'Flashcards', href:'flashcards.html', icon:'FC' },
+      { id:'__page_exam', name:t('navExam') || 'Exam', desc:'Exam mode', href:'exam.html', icon:'EX' },
+      { id:'__page_tools', name:t('navTools'), desc:'Tools', href:'tools.html', icon:'TL' },
+      { id:'__page_mobile', name:t('navMobile'), desc:'NetHunter Pro', href:'#mobile', icon:'MB' }
+    ];
+  }
+
   function renderPalette(query) {
     var q = String(query || '').trim();
     var score = window.KaliCommon && window.KaliCommon.commandScore;
-    paletteItems = commands().map(function (c) {
-      return { c: c, s: q && score ? score(c, q) : 1 };
+    var cmdItems = commands().map(function (c) {
+      return { kind:'cmd', c: c, s: q && score ? score(c, q) : 1 };
     }).filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); })
-      .slice(0, 8).map(function (x) { return x.c; });
+      .slice(0, 8);
+
+    var pageItems = [];
+    if (q) {
+      var nq = q.toLowerCase();
+      palettePages().forEach(function (p) {
+        var hay = (p.name + ' ' + p.desc + ' ' + p.href).toLowerCase();
+        if (hay.indexOf(nq) !== -1) pageItems.push({ kind:'page', p: p, s: 2 });
+      });
+    }
+    var merged = pageItems.slice(0, 3).concat(cmdItems).slice(0, 10);
+    paletteItems = merged;
     paletteIndex = 0;
     var res = $('#paletteResults');
     if (!res) return;
-    res.innerHTML = paletteItems.length ? paletteItems.map(function (c, i) {
+    res.innerHTML = merged.length ? merged.map(function (x, i) {
+      if (x.kind === 'page') {
+        var p = x.p;
+        return '<button type="button" class="palette-item' + (i === 0 ? ' active' : '') + '" data-palette-href="' + esc(p.href) + '" data-index="' + i + '">' +
+          '<span class="palette-item__icon">' + esc(p.icon) + '</span>' +
+          '<span class="palette-item__mid"><code>' + esc(p.name) + '</code><span>' + esc(p.desc) + '</span></span>' +
+          '<span class="palette-item__cat">' + esc(t('navHome')) + '</span></button>';
+      }
+      var c = x.c;
       var cat = catById(c.category);
       return '<button type="button" class="palette-item' + (i === 0 ? ' active' : '') + '" data-palette-id="' + esc(c.id) + '" data-index="' + i + '">' +
         '<span class="palette-item__icon">' + esc((c.name || '?').slice(0, 2).toUpperCase()) + '</span>' +
@@ -684,9 +716,88 @@
     renderQuizBest();
   }
 
+  /* ---------- Progress dashboard ---------- */
+  function safeArr(key) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return Array.isArray(v) ? v : []; } catch(e) { return []; } }
+  function safeObj(key) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch(e) { return {}; } }
+
+  function renderDashboard() {
+    var host = $('#dashGrid');
+    if (!host) return;
+    var totalCmd = commands().length || 122;
+
+    var learned = safeArr('kali_progress').length;
+    var quizBest = safeObj('kali_quiz_best');
+    var quizPct = Number(quizBest.pct || 0);
+    if (!isFinite(quizPct)) quizPct = 0;
+
+    var labProg = safeObj('kali_lab_progress');
+    var labDone = 0;
+    Object.keys(labProg).forEach(function (k) { var e = labProg[k]; if (e && (e.done || e.solved)) labDone++; });
+    var labTotal = (window.KALI_LABS && window.KALI_LABS.length) || 35;
+
+    var fc = safeObj('kali_flash_progress');
+    var known = 0, learning = 0;
+    Object.keys(fc).forEach(function (k) { var e = fc[k]; var box = e && (e.box || e.level || 0); if (box >= 4) known++; else if (box > 0) learning++; });
+    var fcTotal = Math.min(totalCmd, 81);
+
+    var cards = [
+      { label: t('dashLearned'), value: learned, total: totalCmd, pct: Math.round((learned/totalCmd)*100), hint: t('dashLearnedHint') },
+      { label: t('dashQuiz'), value: Math.round(quizPct) + '%', total: '', pct: quizPct, hint: quizBest.score != null ? (quizBest.score + '/' + (quizBest.total||0)) : t('dashNoData') },
+      { label: t('dashLab'), value: labDone, total: labTotal, pct: Math.round((labDone/labTotal)*100), hint: t('dashLabHint') },
+      { label: t('dashFlash'), value: known, total: fcTotal, pct: Math.round((known/fcTotal)*100), hint: learning + ' ' + t('dashFlashLearning') }
+    ];
+
+    host.innerHTML = cards.map(function (c) {
+      var totalHtml = c.total !== '' ? '<span>/ ' + esc(c.total) + '</span>' : '';
+      var pct = Math.max(0, Math.min(100, c.pct || 0));
+      return '<div class="dash-card">' +
+        '<div class="dash-card__label">' + esc(c.label) + '</div>' +
+        '<div class="dash-card__value">' + esc(c.value) + totalHtml + '</div>' +
+        '<div class="dash-card__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="dash-card__hint">' + esc(c.hint) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
   function renderAll() {
     renderStats(); renderPopular(); renderTools(); renderPills(); renderList(); renderLearn();
-    refreshQuizLang(); renderFavs(); renderQuizBest(); renderExamples();
+    refreshQuizLang(); renderFavs(); renderQuizBest(); renderExamples(); renderDashboard();
+  }
+
+  /* ---------- Xavfsizlik va o'xshash buyruqlar ---------- */
+  var DANGEROUS = {
+    rm:1,rmdir:1,dd:1,mkfs:1,fdisk:1,parted:1,mount:1,umount:1,chmod:1,chown:1,kill:1,killall:1,
+    pkill:1,systemctl:1,service:1,shutdown:1,reboot:1,iptables:1,ufw:1,useradd:1,usermod:1,
+    passwd:1,visudo:1,crontab:1,hydra:1,sqlmap:1,msfconsole:1,aircrack:1,airmon:1
+  };
+  function dangerLevel(c) {
+    if (!c) return '';
+    if (DANGEROUS[c.id] || DANGEROUS[c.name]) return 'danger';
+    if ((c.category || '') === 'pentest' || (c.category || '') === 'network') return 'warn';
+    return '';
+  }
+  function dangerNote(c) {
+    var l = dangerLevel(c);
+    if (l === 'danger') return t('dangerHigh');
+    if (l === 'warn') return t('dangerMid');
+    return '';
+  }
+  function similarCommands(c, limit) {
+    var all = commands();
+    var baseTags = (c.tags || []).map(function (x) { return String(x).toLowerCase(); });
+    var scored = [];
+    all.forEach(function (x) {
+      if (!x || x.id === c.id) return;
+      var s = 0;
+      if (x.category === c.category) s += 3;
+      var xt = (x.tags || []).map(function (v) { return String(v).toLowerCase(); });
+      baseTags.forEach(function (tg) { if (xt.indexOf(tg) !== -1) s += 2; });
+      if (s > 0) scored.push({ c: x, s: s });
+    });
+    scored.sort(function (a, b) { return b.s - a.s || a.c.name.localeCompare(b.c.name); });
+    var out = [];
+    for (var i = 0; i < scored.length && out.length < (limit || 6); i++) out.push(scored[i].c);
+    return out;
   }
 
   /* ---------- Detail modal ---------- */
@@ -703,10 +814,15 @@
     $('#modalLead').textContent = cat[lang()] + ' · ' + local(c.desc);
     var favs = getArray('kali_favs', []);
     var isFav = favs.indexOf(c.id) !== -1;
+    var dLevel = dangerLevel(c);
+    var dNote = dangerNote(c);
+    var related = similarCommands(c, 6);
 
     var html = '<h3>' + esc(t('detailSynopsis')) + '</h3>' +
       '<div class="modal__syn"><code>' + colorCode(syntax) + '</code>' +
       '<button type="button" class="mini-btn" data-copy="' + esc(syntax) + '">' + esc(t('copy')) + '</button></div>' +
+
+      (dNote ? '<div class="danger-note danger-note--' + esc(dLevel) + '" role="note"><strong>' + esc(t('dangerTitle')) + ':</strong> ' + esc(dNote) + '</div>' : '') +
 
       '<h3>' + esc(t('detailDesc')) + '</h3><p>' + esc(local(c.desc)) + '</p>' +
 
@@ -723,6 +839,10 @@
       }).join('') : '<p>' + esc(t('noOptions')) + '</p>') +
 
       (c.notice ? '<h3>' + esc(t('ethicsTitle')) + '</h3><div class="modal__notice">' + esc(local(c.notice)) + '</div>' : '') +
+
+      (related.length ? '<h3>' + esc(t('relatedTitle')) + '</h3><div class="related-row">' + related.map(function (r) {
+        return '<button type="button" class="related-chip" data-open="' + esc(r.id) + '"><code>' + esc(r.name) + '</code><span>' + esc(local(r.desc)) + '</span></button>';
+      }).join('') + '</div>' : '') +
 
       (c.tags && c.tags.length ? '<h3>' + esc(t('detailTags')) + '</h3><p style="color:var(--dim);font:11px var(--mono)">' + c.tags.map(esc).join(' · ') + '</p>' : '') +
 
@@ -876,6 +996,8 @@
 
       var cardOpen = e.target.closest('[data-open-card]');
       if (cardOpen && !e.target.closest('button, a')) { openModal(cardOpen.getAttribute('data-open-card')); return; }
+      var pHref = e.target.closest('[data-palette-href]');
+      if (pHref) { e.preventDefault(); closePalette(); location.href = pHref.getAttribute('data-palette-href'); return; }
       var pItem = e.target.closest('[data-palette-id]');
       if (pItem) { closePalette(); openModal(pItem.getAttribute('data-palette-id')); return; }
 

@@ -494,3 +494,10 @@
   .man-seealso-link { text-decoration: underline; }
   a[href]::after { content: ""; }
 }
+
+/* Related commands + danger (man page) */
+.man-related { display: flex; flex-wrap: wrap; gap: 10px; }
+.man-related-chip { display: inline-flex; flex-direction: column; gap: 4px; max-width: 260px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); color: #f0f0f0; text-decoration: none; transition: border-color .2s, transform .15s; }
+.man-related-chip:hover { border-color: #ef3b2c; transform: translateY(-1px); }
+.man-related-chip code { color: #fff; font-size: 13px; }
+.man-related-chip span { color: #b7b7b7; font-size: 11px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

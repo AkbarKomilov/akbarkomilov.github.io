@@ -7,7 +7,7 @@
   var I18N = {
     uz: {
       skip: "Asosiy qismga o'tish", navHome: 'Bosh sahifa', navTools: 'Kali vositalari', navCommands: 'Buyruqlar',
-      navLab: 'Laboratoriya', navCards: 'Kartalar', navDeep: 'Chuqur bilim', langLabel: 'Til', menuLabel: 'Menyu',
+      navLab: 'Laboratoriya', navCards: 'Kartalar', navProgress: 'Jarayon', navDeep: 'Chuqur bilim', langLabel: 'Til', menuLabel: 'Menyu',
       pageTitle: 'Chuqur bilim sahifasi',
       pageLead: "Vositani tushunish, xatodan qochish va har hafta yangi vazifada mashq qilish — hammasi bir joyda.",
       safetyTitle: 'Xavfsizlik eslatmasi',
@@ -31,7 +31,7 @@
     },
     ru: {
       skip: 'Перейти к содержимому', navHome: 'Главная', navTools: 'Инструменты Kali', navCommands: 'Команды',
-      navLab: 'Лаборатория', navCards: 'Карточки', navDeep: 'Глубокие знания', langLabel: 'Язык', menuLabel: 'Меню',
+      navLab: 'Лаборатория', navCards: 'Карточки', navProgress: 'Прогресс', navDeep: 'Глубокие знания', langLabel: 'Язык', menuLabel: 'Меню',
       pageTitle: 'Страница глубоких знаний',
       pageLead: 'Понять инструмент, избежать ошибки и каждую неделю тренироваться на новой задаче — всё в одном месте.',
       safetyTitle: 'Напоминание о безопасности',
@@ -55,7 +55,7 @@
     },
     en: {
       skip: 'Skip to main content', navHome: 'Home', navTools: 'Kali tools', navCommands: 'Commands',
-      navLab: 'Lab', navCards: 'Flashcards', navDeep: 'Deep dive', langLabel: 'Language', menuLabel: 'Menu',
+      navLab: 'Lab', navCards: 'Flashcards', navProgress: 'Progress', navDeep: 'Deep dive', langLabel: 'Language', menuLabel: 'Menu',
       pageTitle: 'Deep Dive Page',
       pageLead: 'Understand the tool, avoid mistakes, and practice a new task every week — all in one place.',
       safetyTitle: 'Safety reminder',

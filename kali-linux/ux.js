@@ -18,7 +18,7 @@
       help1234: 'Test javobi (1—4)',
       helpEnter: 'Keyingi savol',
       helpCtrlL: 'Terminalni tozalash',
-      helpEsc: 'Yopish',
+      helpEsc: 'Yopish / qidiruvni tozalash',
       helpAdmin: 'Boshqaruv paneli',
       helpArrows: 'Karta tanlash (flashcards bo\'lsa)',
       helpContext: 'O\'ng tugma menyusi o\'chirilgan',

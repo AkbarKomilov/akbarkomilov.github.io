@@ -1,7 +1,7 @@
 /* Kali Linux — offline service worker. Shaxsiy ma'lumot yig'maydi. */
 'use strict';
 
-var CACHE = 'kali-linux-v30';
+var CACHE = 'kali-linux-v31';
 var ASSETS = [
   './index.html',
   './cheatsheet.html',
