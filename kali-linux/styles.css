@@ -1966,3 +1966,15 @@ body::after { z-index: -1 !important; mix-blend-mode: normal !important; opacity
   .terminal-input-row input { font-size: 16px; } /* iOS zoom oldini olish */
   .terminal-chips { padding: 0 12px 12px; }
 }
+
+/* Modal tips */
+.tips-list { margin: 0 0 10px 18px; color: var(--muted, #b7b7b7); line-height: 1.7; font-size: 13px; }
+.tips-list li { margin: 4px 0; }
+.tip-good, .tip-warn { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.6; }
+.tip-good { background: rgba(77,184,122,.08); border: 1px solid rgba(77,184,122,.25); color: #bde8cd; }
+.tip-warn { background: rgba(239,59,44,.08); border: 1px solid rgba(239,59,44,.25); color: #ffb4ad; }
+.dash-recent { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line, #2a2a2a); }
+.dash-recent__title { color: var(--muted, #b7b7b7); font-size: 12px; margin-bottom: 10px; }
+.dash-recent__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.dash-recent__chip { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #2a2a2a); background: rgba(255,255,255,.03); color: #fff; cursor: pointer; }
+.dash-recent__chip:hover { border-color: var(--red, #ef3b2c); }

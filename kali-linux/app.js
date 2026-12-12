@@ -13,7 +13,15 @@
   var state = { q: '', cat: 'all', sort: 'default', favOnly: false };
   var QUIZ_IDS = ['ls', 'grep', 'find', 'chmod', 'tar', 'curl', 'ps', 'df', 'nmap', 'systemctl', 'hydra', 'sqlmap', 'tcpdump', 'dig'];
   var quiz = { questions: [], index: 0, score: 0, answered: false, picked: null, wrong: [] };
-  var termHistory = [], termIndex = 0, termCwd = '~';
+  var TERM_HIST_KEY = 'kali_term_history';
+  var RECENT_KEY = 'kali_recent_cmds';
+  function loadTermHistory() {
+    try { var v = JSON.parse(localStorage.getItem(TERM_HIST_KEY) || '[]'); return Array.isArray(v) ? v.filter(function(x){ return typeof x === 'string' && x.trim(); }).slice(-80) : []; } catch (e) { return []; }
+  }
+  function saveTermHistory() {
+    try { localStorage.setItem(TERM_HIST_KEY, JSON.stringify(termHistory.slice(-80))); } catch (e) {}
+  }
+  var termHistory = loadTermHistory(), termIndex = termHistory.length, termCwd = '~';
   var paletteItems = [], paletteIndex = 0;
   var currentModalId = null;
   var TERM_BUILTINS = ['help', '?', 'clear', 'cls', 'history', 'echo', 'date', 'whoami', 'id', 'pwd', 'cd', 'ls',
@@ -48,7 +56,18 @@
   function lang() { return window.I18N ? window.I18N.getLang() : 'uz'; }
   function local(obj) { return (obj && (obj[lang()] || obj.uz || obj.ru)) || ''; }
   function catById(id) { return CATS.filter(function (c) { return c.id === id; })[0] || CATS[0]; }
-  function byId(id, list) { return (list || commands()).filter(function (c) { return c.id === id; })[0]; }
+  function byId(id, list) { return (list || commands()).filter(function (c) { return c.id === id; })[0] || null; }
+
+  function addRecent(id) {
+    if (!id) return;
+    var arr = getArray(RECENT_KEY, []).filter(function(x){ return x !== id; });
+    arr.unshift(id);
+    store(RECENT_KEY, arr.slice(0, 8));
+    renderDashboard();
+  }
+  function getRecent() {
+    return getArray(RECENT_KEY, []).map(function(id){ return byId(id); }).filter(Boolean);
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -439,7 +458,9 @@
     if (!value) return;
     termLine('<span class="term-prompt">' + esc(termPrompt()) + '</span> ' + colorCode(value), 'cmd');
     termHistory.push(value);
+    if (termHistory.length > 80) termHistory = termHistory.slice(-80);
     termIndex = termHistory.length;
+    saveTermHistory();
 
     var parts = value.split(/\s+/);
     var base = parts[0].toLowerCase();
@@ -892,6 +913,13 @@
       { label: t('dashFlash'), value: known, total: fcTotal, pct: Math.round((known/fcTotal)*100), hint: learning + ' ' + t('dashFlashLearning') }
     ];
 
+    var recent = getRecent().slice(0, 6);
+    var recentHtml = '';
+    if (recent.length) {
+      recentHtml = '<div class="dash-recent"><div class="dash-recent__title">' + esc(t('recentTitle') || 'Yaqinda ko\'rilganlar') + '</div><div class="dash-recent__row">' +
+        recent.map(function(c){ return '<button type="button" class="dash-recent__chip" data-open="' + esc(c.id) + '"><code>' + esc(c.name) + '</code></button>'; }).join('') +
+      '</div></div>';
+    }
     host.innerHTML = cards.map(function (c) {
       var totalHtml = c.total !== '' ? '<span>/ ' + esc(c.total) + '</span>' : '';
       var pct = Math.max(0, Math.min(100, c.pct || 0));
@@ -901,7 +929,7 @@
         '<div class="dash-card__bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
         '<div class="dash-card__hint">' + esc(c.hint) + '</div>' +
       '</div>';
-    }).join('');
+    }).join('') + recentHtml;
   }
 
   function renderAll() {
@@ -989,11 +1017,20 @@
         return '<button type="button" class="related-chip" data-open="' + esc(r.id) + '"><code>' + esc(r.name) + '</code><span>' + esc(local(r.desc)) + '</span></button>';
       }).join('') + '</div>' : '') +
 
+      '<h3>' + esc(t('commonMistakes')) + '</h3><ul class="tips-list">' +
+        '<li>' + esc(t('mistakeTip1')) + '</li>' +
+        '<li>' + esc(t('mistakeTip2')) + '</li>' +
+        (dLevel ? '<li>' + esc(t('mistakeTip3')) + '</li>' : '') +
+      '</ul>' +
+      '<h3>' + esc(t('whenToUse')) + '</h3><p class="tip-good">' + esc(dLevel==='danger'?t('useTipDanger'):(dLevel==='warn'?t('useTipNet'):t('useTipSafe'))) + '</p>' +
+      (dLevel ? '<h3>' + esc(t('whenNotUse')) + '</h3><p class="tip-warn">' + esc(dLevel==='danger'?t('notUseTipDanger'):t('notUseTipNet')) + '</p>' : '') +
+
       (c.tags && c.tags.length ? '<h3>' + esc(t('detailTags')) + '</h3><p style="color:var(--dim);font:11px var(--mono)">' + c.tags.map(esc).join(' · ') + '</p>' : '') +
 
       '<div class="modal-actions">' +
         '<button type="button" class="btn btn--ghost" data-copy-link="' + esc(c.id) + '" title="' + esc(t('copyLink')) + '">🔗 ' + esc(t('copyLink')) + '</button>' +
         '<button type="button" class="btn btn--ghost" data-fav="' + esc(c.id) + '">' + (isFav ? '★' : '☆') + ' ' + esc(t('save')) + '</button>' +
+        '<button type="button" class="btn btn--ghost" data-term-fill="' + esc((c.examples && c.examples[0] && c.examples[0].cmd) || syntax) + '">⌨ ' + esc(t('tryTerminal')) + '</button>' +
         '<button type="button" class="btn btn--red" data-copy="' + esc(syntax) + '">' + COPY_ICON + ' ' + esc(t('copy')) + '</button>' +
       '</div>';
 
@@ -1138,6 +1175,18 @@
     document.addEventListener('click', function (e) {
       var exCopy = e.target.closest('[data-example-copy]');
       if (exCopy) { copy(exCopy.getAttribute('data-example-copy')); return; }
+
+      var termFill = e.target.closest('[data-term-fill]');
+      if (termFill) {
+        var tf = termFill.getAttribute('data-term-fill') || '';
+        var inp = $('#termInput');
+        if (inp) { inp.value = tf; inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e){} }
+        closeModal();
+        var sec = document.getElementById('terminal');
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        toast(t('terminalReady'));
+        return;
+      }
 
       var cardOpen = e.target.closest('[data-open-card]');
       if (cardOpen && !e.target.closest('button, a')) { openModal(cardOpen.getAttribute('data-open-card')); return; }

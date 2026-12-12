@@ -274,7 +274,8 @@
 
   /* Foydalanuvchi shaxsiy ma'lumotlarini eksport/import qilish */
   var USER_KEYS = ['kali_favs', 'kali_progress', 'kali_notes', 'kali_quiz_best',
-    'kali_lab_progress', 'kali_lang', 'kali_view', 'kali_theme', 'kali_font'];
+    'kali_lab_progress', 'kali_lang', 'kali_view', 'kali_theme', 'kali_font',
+    'kali_term_history', 'kali_recent_cmds'];
   window.KaliUserData = {
     keys: USER_KEYS,
     export: function () {
