@@ -20,6 +20,7 @@
       filterCategory: 'Kategoriya',
       filterStatus: 'Holat',
       statusAll: 'Barchasi',
+      statusDue: 'Bugun takrorlash',
       statusNew: 'Yangi',
       statusLearning: 'O‘rganilmoqda',
       statusKnown: 'Bilaman',
@@ -60,6 +61,7 @@
       filterCategory: 'Категория',
       filterStatus: 'Статус',
       statusAll: 'Все',
+      statusDue: 'Повторить сегодня',
       statusNew: 'Новые',
       statusLearning: 'Изучаются',
       statusKnown: 'Знаю',
@@ -100,6 +102,7 @@
       filterCategory: 'Category',
       filterStatus: 'Status',
       statusAll: 'All',
+      statusDue: 'Due today',
       statusNew: 'New',
       statusLearning: 'Learning',
       statusKnown: 'Known',
@@ -240,10 +243,14 @@
     var now = Date.now();
     var list = all.filter(function (cmd) {
       if (cat !== 'all' && cmd.category !== cat) return false;
-      if (status !== 'all' && statusOf(cmd.id) !== status) return false;
+      if (status === 'due') {
+        var rec = progress[cmd.id];
+        if (!(rec && Number(rec.due) <= now)) return false;
+      } else if (status !== 'all' && statusOf(cmd.id) !== status) {
+        return false;
+      }
       return matches(cmd, query);
     });
-    /* Avval muddati yetganlar (eskidan yangisiga), keyin yangi kartalar, so'ngra kutilayotganlar. */
     pool = list.map(function (cmd, i) {
       return { cmd: cmd, i: i, rec: progress[cmd.id], due: progress[cmd.id] ? Number(progress[cmd.id].due) : 0 };
     }).sort(function (a, b) {

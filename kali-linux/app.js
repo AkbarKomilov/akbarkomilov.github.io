@@ -332,22 +332,40 @@
     return a;
   }
 
-  function buildQuiz() {
+  function quizPool() {
+    var catSel = $('#quizCategory');
+    var cat = catSel ? catSel.value : 'all';
     var pool = commands().filter(function (c) { return c && c.name && local(c.desc); });
+    if (cat && cat !== 'all') pool = pool.filter(function (c) { return c.category === cat; });
+    return pool;
+  }
+
+  function buildQuiz(opts) {
+    opts = opts || {};
+    var fullPool = commands().filter(function (c) { return c && c.name && local(c.desc); });
+    var pool = quizPool();
+    var source = pool;
+    var wrongOnly = !!($('#quizWrongOnly') && $('#quizWrongOnly').checked);
+    if (wrongOnly && Array.isArray(quiz.lastWrongIds) && quiz.lastWrongIds.length) {
+      var wrongSet = {};
+      quiz.lastWrongIds.forEach(function (id) { wrongSet[id] = true; });
+      source = pool.filter(function (c) { return wrongSet[c.id]; });
+      if (!source.length) source = pool;
+    }
+    if (source.length < 4) source = fullPool;
+    if (!opts.keepWrong) quiz.lastWrongIds = quiz.lastWrongIds || [];
     var chosen = [];
-    QUIZ_IDS.forEach(function (id) {
-      if (chosen.length < 5) { var c = byId(id, pool); if (c) chosen.push(c); }
-    });
-    pool.forEach(function (c) {
-      if (chosen.length < 5 && chosen.indexOf(c) === -1) chosen.push(c);
-    });
+    var preferred = shuffle(QUIZ_IDS.map(function (id) { return byId(id, source); }).filter(Boolean));
+    preferred.forEach(function (c) { if (chosen.length < 5 && chosen.indexOf(c) === -1) chosen.push(c); });
+    shuffle(source).forEach(function (c) { if (chosen.length < 5 && chosen.indexOf(c) === -1) chosen.push(c); });
 
     quiz.questions = chosen.map(function (c) {
-      var others = shuffle(pool.filter(function (x) { return x.id !== c.id && x.name !== c.name; })).slice(0, 3);
+      var others = shuffle(fullPool.filter(function (x) { return x.id !== c.id && x.name !== c.name; })).slice(0, 3);
       return {
         correct: c.id,
         correctName: c.name,
         question: local(c.desc),
+        explain: (local(c.desc) || '') + (c.syntax ? ' (' + c.syntax + ')' : ''),
         options: shuffle([c].concat(others)).map(function (o) { return { id: o.id, name: o.name }; })
       };
     });
@@ -359,7 +377,7 @@
     if (!quiz.questions.length) { buildQuiz(); return; }
     quiz.questions.forEach(function (q) {
       var c = byId(q.correct);
-      if (c) { q.question = local(c.desc); q.correctName = c.name; }
+      if (c) { q.question = local(c.desc); q.correctName = c.name; q.explain = (local(c.desc) || '') + (c.syntax ? ' (' + c.syntax + ')' : ''); }
       q.options.forEach(function (o) { var oc = byId(o.id); if (oc) o.name = oc.name; });
     });
     renderQuiz();
@@ -373,7 +391,7 @@
 
     if (!quiz.questions.length) {
       step.textContent = '—'; bar.style.width = '0'; qEl.textContent = t('noResults');
-      opts.innerHTML = ''; fb.textContent = ''; next.hidden = true;
+      opts.innerHTML = ''; fb.textContent = ''; fb.className = 'quiz-feedback'; next.hidden = true;
       return;
     }
     next.hidden = false;
@@ -383,6 +401,7 @@
       saveQuizBest(pct);
       var msg = pct === 100 ? t('quizPerfect') : (pct >= 60 ? t('quizGood') : t('quizLow'));
       var openId = quiz.wrong[0] || quiz.questions[0].correct;
+      quiz.lastWrongIds = quiz.wrong.slice();
       step.textContent = t('quizResult');
       bar.style.width = '100%';
       qEl.innerHTML = '<div class="quiz-result">' +
@@ -391,6 +410,7 @@
         '<p class="quiz-result__msg">' + esc(msg) + '</p>' +
         '<div class="quiz-result__actions">' +
           '<button type="button" class="btn btn--ghost" data-quiz-restart>' + esc(t('quizRestart')) + '</button>' +
+          (quiz.lastWrongIds.length ? '<button type="button" class="btn btn--ghost" data-quiz-retry-wrong>' + esc(t('quizRetryWrong')) + '</button>' : '') +
           '<button type="button" class="btn btn--red" data-open="' + esc(openId) + '">' + esc(t('quizSeeCmd')) + '</button>' +
         '</div></div>';
       opts.innerHTML = ''; fb.textContent = ''; fb.className = 'quiz-feedback'; next.hidden = true;
@@ -417,9 +437,12 @@
     }).join('');
 
     fb.className = 'quiz-feedback' + (quiz.answered ? (quiz.picked === q.correct ? ' ok' : ' bad') : '');
-    fb.textContent = quiz.answered
-      ? (quiz.picked === q.correct ? t('quizCorrect') : t('quizWrong') + ' — ' + q.correctName)
-      : '';
+    if (quiz.answered) {
+      var base = (quiz.picked === q.correct ? t('quizCorrect') : t('quizWrong') + ' — ' + q.correctName);
+      fb.innerHTML = esc(base) + '<span class="quiz-explain">' + esc(q.explain || '') + '</span>';
+    } else {
+      fb.textContent = '';
+    }
   }
 
   /* ---------- Live terminal simulator ---------- */
@@ -436,6 +459,31 @@
   }
   function termText(text, cls) { termLine(esc(text).replace(/\n/g, '<br>'), cls); }
   function termPre(text, cls) { termLine('<pre>' + esc(text) + '</pre>', cls); }
+
+  function termCapture(raw) {
+    var parts = String(raw||'').trim().split(/\s+/);
+    var base = (parts[0]||'').toLowerCase();
+    if (base === 'sudo') { parts = parts.slice(1); base = (parts[0]||'').toLowerCase(); }
+    var arg = parts.slice(1).join(' ').trim();
+    var arg1 = (parts[1]||'').toLowerCase();
+    var showAll = /(^|\s)-[a-z]*a/.test(arg);
+    if (base === 'ls') {
+      return (showAll ? '.  ..  .bashrc  ' : '') + 'Desktop  Documents  Downloads  Tools  notes.txt  readme.txt';
+    }
+    if (base === 'cat') {
+      if (/notes?\.txt/.test(arg)) return '1. nmap bilan tarmoqni tekshir\n2. ssh bilan serverga ulanish\n3. grep bilan loglarni filtrlash';
+      if (/readme/.test(arg)) return 'Kali Linux command reference\nBu demo terminal.';
+      if (/bashrc/.test(arg)) return 'export PATH=$PATH:/usr/local/bin\nalias ll="ls -la"\nalias gs="git status"\nPS1="\\u@\\h:\\w$ "';
+      if (/\/etc\/os-release/.test(arg)) return 'PRETTY_NAME="Kali GNU/Linux Rolling"\nNAME="Kali GNU/Linux"\nID=kali\nVERSION_ID="2026.3"';
+      return null;
+    }
+    if (base === 'help' || base === '?') return 'help clear history echo date whoami pwd cd ls cat uname hostname uptime ip ping ps top free df neofetch search open man commands random fav theme lang version';
+    if (base === 'history') return termHistory.slice(0,-1).map(function(h,i){ return (i+1)+'  '+h; }).join('\n');
+    if (base === 'ps') return '  PID TTY          TIME CMD\n 1337 pts/0    00:00:00 bash\n 2048 pts/0    00:00:01 python3\n 3051 pts/0    00:00:00 ps';
+    if (base === 'ip' && (!arg1 || arg1==='a' || arg1==='addr')) return '1: lo inet 127.0.0.1/8\n2: eth0 inet 192.168.1.10/24';
+    if (base === 'env' || base === 'printenv') return 'SHELL=/bin/bash\nUSER=kali\nHOME=/home/kali\nLANG=en_US.UTF-8\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
+    return null;
+  }
 
   function termBanner() {
     termPre('  ╔═╗┌─┐┬ ┬┌┬┐   ╔╦╗┌─┐┬  ┌─┐┌┬┐\n  ║ ╦├─┤│ │ ││    ║║║├─┤│  ├┤  ││\n  ╚═╝┴ ┴└─┘─┴┘   ╩ ╩┴ ┴┴─┘└─┘─┴┘', 'accent');
@@ -461,6 +509,22 @@
     if (termHistory.length > 80) termHistory = termHistory.slice(-80);
     termIndex = termHistory.length;
     saveTermHistory();
+
+    // simple demo pipe: <left> | grep <pattern>
+    if (value.indexOf('|') !== -1) {
+      var segs = value.split('|').map(function(x){ return x.trim(); }).filter(Boolean);
+      if (segs.length === 2 && /^grep\b/i.test(segs[1])) {
+        var gArg = segs[1].replace(/^grep\s+/i,'').trim().replace(/^['"]|['"]$/g,'');
+        var left = segs[0];
+        var out = termCapture(left);
+        if (out === null) { termLine('pipe: chap tarafdagi buyruq demo rejimda qo‘llab-quvvatlanmadi', 'error'); return; }
+        var lines = out.split('\n').filter(function(line){ return gArg ? line.toLowerCase().indexOf(gArg.toLowerCase()) !== -1 : true; });
+        if (lines.length) termPre(lines.join('\n')); else termText('(no match)', 'dim');
+        return;
+      }
+      termLine('Demo terminal: faqat oddiy `| grep` qo‘llab-quvvatlanadi.', 'dim');
+      return;
+    }
 
     var parts = value.split(/\s+/);
     var base = parts[0].toLowerCase();
@@ -647,9 +711,40 @@
     }
     if (base === 'version' || base === 'about') {
       termText('Kali Linux Command Reference — web demo terminal', 'accent');
-      termText('Commands: ' + commands().length + ' | Lang: ' + lang().toUpperCase() + ' | Version: v34', 'ok');
+      termText('Commands: ' + commands().length + ' | Lang: ' + lang().toUpperCase() + ' | Version: v38', 'ok');
       return;
     }
+    if (base === 'man') {
+      var m = byId(arg1) || commands().find(function(c){ return (c.name||'').toLowerCase() === arg1; });
+      if (!m) { termLine('No manual entry for ' + esc(arg || '(empty)'), 'error'); return; }
+      termLine('<span class="term-badge">MAN</span> <b>' + esc(m.name) + '</b>', 'accent');
+      termText(local(m.desc) || '', 'ok');
+      termLine('<span class="term-info">SYNTAX:</span> ' + colorCode(m.syntax || m.name));
+      if (m.options && m.options.length) {
+        termText('OPTIONS:', 'dim');
+        m.options.slice(0,6).forEach(function(o){ termText('  ' + (o.flag||'') + '  ' + (local(o)||'')); });
+      }
+      if (m.examples && m.examples.length) {
+        termText('EXAMPLES:', 'dim');
+        m.examples.slice(0,3).forEach(function(ex){ termLine('  ' + colorCode(ex.cmd)); if (local(ex)) termText('    # ' + local(ex), 'dim'); });
+      }
+      termLine('<button type="button" class="term-open" data-open="' + esc(m.id) + '">' + esc(t('details') || 'Ochish') + ' →</button>');
+      return;
+    }
+    if (base === 'apt' || base === 'apt-get') {
+      if (arg1 === 'update') termPre('Hit:1 http://kali.download/kali kali-rolling InRelease\nReading package lists... Done\nBuilding dependency tree... Done\nAll packages are up to date. (demo)', 'ok');
+      else if (arg1 === 'install') termPre('Reading package lists... Done\nBuilding dependency tree... Done\n' + esc(arg.split(/\s+/).slice(1).join(' ') || 'package') + ' is already the newest version (demo).\n0 upgraded, 0 newly installed, 0 to remove.', 'ok');
+      else termLine('apt: demo rejim (apt update / apt install <pkg>)', 'dim');
+      return;
+    }
+    if (base === 'systemctl') {
+      var svc = arg.split(/\s+/)[1] || arg1 || 'ssh';
+      termPre('● ' + esc(svc) + '.service - ' + esc(svc) + ' service (demo)\n     Loaded: loaded (/lib/systemd/system/' + esc(svc) + '.service; enabled)\n     Active: active (running) since Sat 2026-03-01 09:00:00 UTC; 2h ago\n   Main PID: 1024 (' + esc(svc) + ')\n      Tasks: 1 (limit: 4915)\n     Memory: 4.2M\n        CPU: 120ms', 'ok');
+      return;
+    }
+    if (base === 'ss') { termPre('Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*     users:(("sshd",pid=1024,fd=3))\ntcp   LISTEN 0      80         127.0.0.1:5432       0.0.0.0:*     users:(("postgres",pid=1100,fd=6))', 'ok'); return; }
+    if (base === 'netstat') { termPre('Active Internet connections (only servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State\ntcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN\ntcp        0      0 127.0.0.1:5432          0.0.0.0:*               LISTEN', 'ok'); return; }
+    if (base === 'traceroute') { var th = arg.split(/\s+/).pop() || '1.1.1.1'; termPre('traceroute to ' + esc(th) + ' (' + esc(th) + '), 30 hops max\n 1  192.168.1.1  1.123 ms  1.001 ms  0.987 ms\n 2  10.0.0.1     8.442 ms  8.210 ms  8.100 ms\n 3  * * *\n 4  ' + esc(th) + '   12.400 ms  12.100 ms  12.050 ms (demo)', 'ok'); return; }
 
     var found = byId(base) || commands().find(function (c) { return (c.name||'').toLowerCase() === base; });
     if (found) {
@@ -934,6 +1029,13 @@
 
   function renderAll() {
     renderStats(); renderPopular(); renderTools(); renderPills(); renderList(); renderLearn();
+    var qc = $('#quizCategory');
+    if (qc && window.CATEGORIES) {
+      qc.innerHTML = '<option value="all">' + esc(t('quizAllCats') || 'Barchasi') + '</option>' + (window.CATEGORIES||[]).map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(local(c))+'</option>'; }).join('');
+      qc.addEventListener('change', function(){ buildQuiz({keepWrong:true}); });
+    }
+    var wo = $('#quizWrongOnly'); if (wo) wo.addEventListener('change', function(){ buildQuiz({keepWrong:true}); });
+    var qrt = $('#quizRestartTop'); if (qrt) qrt.addEventListener('click', function(){ buildQuiz(); });
     refreshQuizLang(); renderFavs(); renderQuizBest(); renderExamples(); renderDashboard();
   }
 
@@ -1235,6 +1337,8 @@
 
       var qRestart = e.target.closest('[data-quiz-restart]');
       if (qRestart) { buildQuiz(); return; }
+      var qRetryWrong = e.target.closest('[data-quiz-retry-wrong]');
+      if (qRetryWrong) { var wo=$('#quizWrongOnly'); if(wo) wo.checked=true; buildQuiz({keepWrong:true}); return; }
 
       var copyBtn = e.target.closest('[data-copy]');
       if (copyBtn) { copy(copyBtn.getAttribute('data-copy')); return; }

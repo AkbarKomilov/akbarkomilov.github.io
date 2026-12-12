@@ -1,7 +1,7 @@
 /* Kali Linux — offline service worker. Shaxsiy ma'lumot yig'maydi. */
 'use strict';
 
-var CACHE = 'kali-linux-v36';
+var CACHE = 'kali-linux-v38';
 var ASSETS = [
   './index.html',
   './cheatsheet.html',
@@ -33,6 +33,7 @@ var ASSETS = [
   './feedback.js',
   './effects.js',
   './app.js',
+  './content/mobile-news.json',
   './cheatsheet.js',
   './learn.js',
   './lab.js',
@@ -77,6 +78,7 @@ var ASSETS = [
   './og-command.png',
   './og-mobile.png',
   './power.js',
+  './mobile.js',
   './wallpaper-phone.png',
   './wallpaper-desktop.png'
 ];
