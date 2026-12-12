@@ -80,28 +80,78 @@
   window.addEventListener('offline', net);
   net();
 
-  /* 5. Escape: qidiruv maydonini tozalash (barcha sahifalarda) */
+  /* 5. Escape: hamma joyda ishonchli ishlashi */
   function inDialog(node) {
     for (var el = node; el && el !== document.body; el = el.parentElement) {
+      if (!el || !el.getAttribute) continue;
       if (el.tagName === 'DIALOG' && el.open) return true;
-      if (el.getAttribute && (el.getAttribute('role') === 'dialog' || el.getAttribute('aria-modal') === 'true')) {
-        if (!el.hidden && el.getAttribute('aria-hidden') !== 'true') return true;
+      var role = el.getAttribute('role');
+      if ((role === 'dialog' || el.getAttribute('aria-modal') === 'true') && !el.hidden && el.getAttribute('aria-hidden') !== 'true') return true;
+      if (el.classList && (el.classList.contains('modal') || el.classList.contains('drawer') || el.classList.contains('palette'))) {
+        if (!el.hidden && el.style.display !== 'none') return true;
       }
     }
     return false;
   }
 
+  function closeTopOverlay() {
+    var selectors = ['#palette:not([hidden])', '#examplesDrawer:not([hidden])', '#favDrawer:not([hidden])', '#modal:not([hidden])', '#uxPrintOverlay:not([hidden])', '#kaliHelpDialog:not([hidden])'];
+    for (var i = 0; i < selectors.length; i++) {
+      var el = document.querySelector(selectors[i]);
+      if (!el) continue;
+      var close = el.querySelector('#paletteClose, #examplesClose, #favClose, #modalClose, #uxPrintClose, #kaliHelpClose, .modal__close, .drawer__close, [data-close]');
+      if (close) { close.click(); return true; }
+      el.hidden = true;
+      return true;
+    }
+    var openDialog = document.querySelector('dialog[open]');
+    if (openDialog) { try { openDialog.close(); } catch (e) { openDialog.removeAttribute('open'); } return true; }
+    return false;
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (e.key !== 'Escape') return;
     var node = e.target;
-    if (!node || node.tagName !== 'INPUT') return;
-    var type = (node.getAttribute('type') || 'text').toLowerCase();
-    if (['checkbox', 'radio', 'range', 'button', 'submit', 'file'].indexOf(type) !== -1) return;
-    if (!node.value || inDialog(node)) return;
-    node.value = '';
-    try {
-      node.dispatchEvent(new Event('input', { bubbles: true }));
-      node.dispatchEvent(new Event('change', { bubbles: true }));
-    } catch (err) {}
+    var tag = node && node.tagName ? node.tagName.toLowerCase() : '';
+    var isField = tag === 'input' || tag === 'textarea' || (node && node.isContentEditable);
+
+    // 1) Input/textarea ichida: avval qiymatni tozalash
+    if (isField && tag !== 'textarea' && !node.isContentEditable) {
+      var type = (node.getAttribute('type') || 'text').toLowerCase();
+      var isTextLike = ['checkbox','radio','range','button','submit','file','hidden'].indexOf(type) === -1;
+      var palette = document.getElementById('palette');
+      var inPalette = palette && !palette.hidden && palette.contains(node);
+      // palette: Esc har doim yopadi (app.js ham ishlaydi) - tozalashni majburlamaymiz
+      if (inPalette) return;
+      // modal/drawer ichidagi input: bo'sh bo'lsa dialog yopilishiga ruxsat, qiymat bo'lsa tozala
+      if (isTextLike && node.value) {
+        node.value = '';
+        try { node.dispatchEvent(new Event('input', { bubbles: true })); } catch (err) {}
+        try { node.dispatchEvent(new Event('change', { bubbles: true })); } catch (err) {}
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      if (isTextLike && !node.value) {
+        if (inDialog(node)) return; // dialog close handler o'zi yopadi
+        try { node.blur(); } catch (err) {}
+        e.preventDefault();
+        return;
+      }
+    }
+
+    // 2) Textarea: Esc blur
+    if (tag === 'textarea' && !e.defaultPrevented) {
+      try { node.blur(); } catch (err) {}
+      e.preventDefault();
+      return;
+    }
+
+    // 3) Overlay ochiq bo'lsa - yopish (fallback)
+    if (!e.defaultPrevented) {
+      if (closeTopOverlay()) {
+        e.preventDefault();
+      }
+    }
   }, true);
 })();

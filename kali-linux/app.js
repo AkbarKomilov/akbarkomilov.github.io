@@ -16,9 +16,11 @@
   var termHistory = [], termIndex = 0, termCwd = '~';
   var paletteItems = [], paletteIndex = 0;
   var currentModalId = null;
-  var TERM_BUILTINS = ['help', '?', 'clear', 'cls', 'history', 'echo', 'date', 'whoami', 'pwd', 'cd', 'ls',
-    'cat', 'uname', 'neofetch', 'nmap', 'hydra', 'sqlmap', 'gobuster', 'nikto', 'tcpdump', 'dig', 'who', 'id', 'curl', 'which', 'whois'];
-  var TERM_CHIPS = ['help', 'ls -lah', 'whoami', 'pwd', 'nmap -sV scanme.nmap.org', 'neofetch', 'history'];
+  var TERM_BUILTINS = ['help', '?', 'clear', 'cls', 'history', 'echo', 'date', 'whoami', 'id', 'pwd', 'cd', 'ls',
+    'cat', 'uname', 'hostname', 'uptime', 'neofetch', 'fastfetch', 'ip', 'ifconfig', 'ping', 'ps', 'top', 'htop', 'free', 'df',
+    'nmap', 'hydra', 'sqlmap', 'gobuster', 'nikto', 'tcpdump', 'dig', 'who', 'curl', 'which', 'whois', 'nc', 'netcat',
+    'open', 'man', 'info', 'search', 'commands', 'random', 'fav', 'theme', 'lang', 'exit'];
+  var TERM_CHIPS = ['help', 'ls -lah', 'pwd', 'ip a', 'ping 1.1.1.1', 'nmap -sV scanme.nmap.org', 'search nmap', 'random', 'neofetch'];
 
   var $ = function (s) { return document.querySelector(s); };
   var t = function (k, v) { return window.I18N ? window.I18N.t(k, v) : k; };
@@ -441,12 +443,16 @@
     var parts = value.split(/\s+/);
     var base = parts[0].toLowerCase();
     var arg = parts.slice(1).join(' ');
+    var arg1 = (parts[1] || '').toLowerCase();
+
+    if (base === 'sudo') { parts = parts.slice(1); base = (parts[0] || '').toLowerCase(); arg = parts.slice(1).join(' '); arg1 = (parts[1] || '').toLowerCase(); }
+    if (!base) return;
 
     if (base === 'clear' || base === 'cls') { $('#termBody').innerHTML = ''; return; }
 
     if (base === 'help' || base === '?') {
       termText(t('terminalHelp1'), 'accent');
-      termPre(TERM_BUILTINS.join('  ') + '\n  + ' + commands().length + ' commands');
+      termPre('help  clear  history  ls  pwd  cd  cat  echo  whoami  id  date  uname\nneofetch  ip  ifconfig  ping  ps  top  free  df  uptime  hostname\nopen <cmd>  man <cmd>  search <q>  random  commands  fav  theme  lang uz|ru|en\n+ ' + commands().length + ' ta buyruq nomini yozing (masalan: nmap)');
       termText(t('terminalHelp2'), 'dim');
       return;
     }
@@ -456,59 +462,124 @@
       else past.forEach(function (h, i) { termText('  ' + String(i + 1).padStart(3, ' ') + '  ' + h, i === past.length - 1 ? 'ok' : ''); });
       return;
     }
-    if (base === 'echo') { termText(arg); return; }
+    if (base === 'echo') { termText(arg || ''); return; }
     if (base === 'date') { termText(new Date().toString(), 'ok'); return; }
     if (base === 'whoami' || base === 'who') { termText('kali', 'ok'); return; }
-    if (base === 'id') { termText('uid=1000(kali) gid=1000(kali) groups=1000(kali),27(sudo)', 'ok'); return; }
+    if (base === 'hostname') { termText('kali', 'ok'); return; }
+    if (base === 'id') { termText('uid=1000(kali) gid=1000(kali) groups=1000(kali),27(sudo),4(adm)', 'ok'); return; }
+    if (base === 'uptime') { termText(' ' + new Date().toLocaleTimeString() + ' up 2:14,  1 user,  load average: 0.08, 0.05, 0.01', 'ok'); return; }
     if (base === 'pwd') { termText(termCwd === '~' ? '/home/kali' : '/home/kali/' + termCwd, 'ok'); return; }
     if (base === 'cd') {
       if (!arg || arg === '~') { termCwd = '~'; }
-      else if (arg === '..') {
-        if (termCwd === '~') { termLine('bash: cd: ..: No such file or directory', 'error'); return; }
-        termCwd = '~';
-      }
-      else if (/^(Desktop|Documents|Downloads|Tools)$/.test(arg)) { termCwd = arg; }
+      else if (arg === '..') { termCwd = '~'; }
+      else if (/^(Desktop|Documents|Downloads|Tools|\.|~\/Desktop|~\/Documents|~\/Downloads|~\/Tools)$/i.test(arg)) { termCwd = arg.replace(/^~\//,''); }
       else { termLine('bash: cd: ' + esc(arg) + ': No such file or directory', 'error'); return; }
       $('#termPrompt').textContent = termPrompt();
       return;
     }
     if (base === 'ls') {
       if (/(^|\s)-[\w]*[la]/.test(arg)) {
-        termPre('total 28\ndrwxr-xr-x 2 kali kali 4096 Desktop\ndrwxr-xr-x 2 kali kali 4096 Downloads\ndrwxr-xr-x 2 kali kali 4096 Tools\n-rw-r--r-- 1 kali kali  512 readme.txt');
+        termPre('total 32\ndrwxr-xr-x  2 kali kali 4096 Dec 12 09:00 Desktop\ndrwxr-xr-x  2 kali kali 4096 Dec 12 09:00 Documents\ndrwxr-xr-x  2 kali kali 4096 Dec 12 09:00 Downloads\ndrwxr-xr-x  2 kali kali 4096 Dec 12 09:00 Tools\n-rw-r--r--  1 kali kali  512 Dec 12 09:00 readme.txt\n-rw-r--r--  1 kali kali  220 Dec 12 09:00 .bashrc');
       } else {
-        termLine('<span class="term-info">Desktop  Downloads  Tools  readme.txt</span>');
+        termLine('<span class="term-info">Desktop  Documents  Downloads  Tools  readme.txt</span>');
       }
       return;
     }
     if (base === 'cat') {
-      if (/readme/.test(arg)) {
-        termText('Kali Linux command reference', 'accent');
-        termText(t('termReadme'));
-      } else termLine('cat: ' + esc(arg || '') + ': No such file or directory', 'error');
+      if (/readme/.test(arg)) { termText('Kali Linux command reference', 'accent'); termText(t('termReadme')); }
+      else if (/bashrc/.test(arg)) { termPre('export PATH=$PATH:/usr/local/bin\nalias ll="ls -la"\nPS1="\\u@\\h:\\w$ "'); }
+      else { termLine('cat: ' + esc(arg || '(empty)') + ': No such file or directory', 'error'); }
       return;
     }
-    if (base === 'uname') {
-      termText(/-a/.test(arg) ? 'Linux kali 6.8.0-kali3-amd64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux' : 'Linux', 'ok');
+    if (base === 'uname') { termText(/-a/.test(arg) ? 'Linux kali 6.8.0-kali3-amd64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux' : 'Linux', 'ok'); return; }
+    if (base === 'neofetch' || base === 'fastfetch') {
+      termPre('         -`                    kali@localhost\n        .o+`                   ---------------\n       `ooo/                   OS: Kali Linux rolling\n      `+oooo:                  Host: Web Terminal (demo)\n     `+oooooo:                 Kernel: 6.8.0-kali3-amd64\n     -+oooooo+:                Uptime: 2 hours, 14 mins\n   `/:-:++oooo+:               Shell: bash 5.2.21\n  `/++++/+++++++:              Commands: ' + commands().length + '\n `/++++++++++++++:             Theme: Black & Red\n`/+++ooooooooooooo/`           Lang: ' + lang().toUpperCase() + '\n', 'accent');
       return;
     }
-    if (base === 'neofetch') {
-      termPre('         -`                    kali@localhost\n        .o+`                   ---------------\n       `ooo/                   OS: Kali Linux rolling\n      `+oooo:                  Kernel: 6.8.0-kali3-amd64\n     `+oooooo:                 Shell: bash 5.2.21\n     -+oooooo+:                DE: Xfce\n   `/:-:++oooo+:               Commands: ' + commands().length + '\n  `/++++/+++++++:             Theme: Black & Red\n `/++++++++++++++:            Lang: ' + lang().toUpperCase() + '\n', 'accent');
+    if (base === 'ifconfig' || (base === 'ip' && (!arg1 || arg1 === 'a' || arg1 === 'addr' || arg1 === 'address'))) {
+      termPre('eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 192.168.1.10  netmask 255.255.255.0  broadcast 192.168.1.255\n        ether 08:00:27:aa:bb:cc  txqueuelen 1000\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0', 'ok');
       return;
     }
+    if (base === 'ip' && (arg1 === 'r' || arg1 === 'route')) { termPre('default via 192.168.1.1 dev eth0\n192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.10'); return; }
+    if (base === 'ping') {
+      var host = arg.replace(/-.*/,'').trim() || '1.1.1.1';
+      termPre('PING ' + host + ' (1.1.1.1) 56(84) bytes of data.\n64 bytes from 1.1.1.1: icmp_seq=1 ttl=57 time=12.4 ms\n64 bytes from 1.1.1.1: icmp_seq=2 ttl=57 time=11.9 ms\n64 bytes from 1.1.1.1: icmp_seq=3 ttl=57 time=12.1 ms\n\n--- ' + host + ' ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss', 'ok');
+      return;
+    }
+    if (base === 'ps') { termPre('  PID TTY          TIME CMD\n 1337 pts/0    00:00:00 bash\n 2048 pts/0    00:00:00 nmap\n 4096 pts/0    00:00:00 ps'); return; }
+    if (base === 'top' || base === 'htop') { termPre('top - 12:00:01 up  2:14,  1 user,  load average: 0.08, 0.05, 0.01\nTasks:  92 total,   1 running,  91 sleeping\n%Cpu(s):  2.3 us,  0.7 sy,  0.0 ni, 96.8 id\nMiB Mem :   7952 total,   4120 free,   1832 used\n\n  PID USER      PR  NI    VIRT    RES  %CPU %MEM COMMAND\n 1337 kali      20   0   10240   4096   0.3  0.1 bash\n 2048 kali      20   0   55040  12000   1.0  0.2 nmap'); return; }
+    if (base === 'free') { termPre('               total        used        free      shared  buff/cache   available\nMem:         8142848     1875968     4218880       98304     2048000     5980160\nSwap:        2097148           0     2097148'); return; }
+    if (base === 'df') { termPre('Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G   12G   36G  25% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm'); return; }
     if (base === 'nmap') {
       termText('Starting Nmap 7.94 ( https://nmap.org )', 'dim');
-      termPre('Nmap scan report for ' + (arg.replace(/-[a-zA-Z0-9]+/g, '').trim() || 'scanme.nmap.org') + '\nPORT      STATE SERVICE\n22/tcp    open  ssh\n80/tcp    open  http\n443/tcp   open  https\n8080/tcp  open  http-proxy');
-      termText('Nmap done: 1 IP address scanned in 3.21 seconds', 'ok');
-      termText(t('terminalTip'), 'dim');
+      var target = (arg.replace(/-[a-zA-Z0-9]+/g, '').trim() || 'scanme.nmap.org');
+      termPre('Nmap scan report for ' + target + '\nHost is up (0.021s latency).\nPORT      STATE SERVICE\n22/tcp    open  ssh\n80/tcp    open  http\n443/tcp   open  https\n8080/tcp  open  http-proxy\n\nNmap done: 1 IP address (1 host up) scanned in 3.21 seconds');
+      termText(t('terminalTip'), 'dim'); return;
+    }
+    if (base === 'hydra' || base === 'sqlmap' || base === 'gobuster' || base === 'nikto' || base === 'tcpdump' || base === 'dig' || base === 'curl' || base === 'whois' || base === 'netcat' || base === 'nc') {
+      termText('[' + base + '] ' + t('termDemo'), 'accent');
+      var demo = '';
+      if (base === 'dig') demo = ';; ANSWER SECTION:\nexample.com.  300  IN  A  93.184.216.34\n;; Query time: 12 msec';
+      else if (base === 'tcpdump') demo = 'listening on eth0, link-type EN10MB\n12:00:01.220 IP 192.168.1.10.54321 > 93.184.216.34.80: Flags [S], seq 1\n12:00:01.241 IP 93.184.216.34.80 > 192.168.1.10.54321: Flags [S.], ack 2';
+      else if (base === 'curl') demo = 'HTTP/1.1 200 OK\nContent-Type: text/html; charset=UTF-8\n\n<!doctype html><title>Demo</title>';
+      else if (base === 'whois') demo = 'Domain Name: EXAMPLE.COM\nRegistrar: IANA\nCreation Date: 1995-08-14T04:00:00Z';
+      else if (base === 'sqlmap') demo = "[*] testing URL 'http://demo.local/?id=1'\n[+] GET parameter 'id' is vulnerable\n[+] dbms: MySQL";
+      else if (base === 'gobuster') demo = '/admin                (Status: 301)\n/login                (Status: 200)\n/uploads              (Status: 403)\n[+] Found 3 paths';
+      else demo = '[+] target: ' + (arg || 'demo.local') + '\n[+] running...\n[+] done (demo)';
+      termPre(demo);
+      termText(t('terminalTip'), 'dim'); return;
+    }
+    if (base === 'mkdir' || base === 'touch') { termText(t('termDemo') + ' (' + base + ' ' + esc(arg || 'file') + ')', 'dim'); return; }
+    if (base === 'rm') { termLine('rm: demo terminal — real fayllar o\'chirilmaydi', 'error'); return; }
+    if (base === 'exit' || base === 'logout') { termText('logout (demo terminal)', 'dim'); return; }
+
+    // site functions
+    if (base === 'commands' || base === 'list') {
+      var names = commands().map(function(c){return c.name;});
+      termText(names.length + ' ta buyruq:', 'accent');
+      termPre(names.join('  '));
       return;
     }
-    if (base === 'hydra' || base === 'sqlmap' || base === 'gobuster' || base === 'nikto' || base === 'tcpdump' || base === 'dig' || base === 'curl') {
-      termText('[' + base + '] ' + t('termDemo'), 'accent');
-      termPre((base === 'dig' ? ';; ANSWER SECTION:\nscanme.nmap.org.  300  IN  A  45.33.32.156' :
-        base === 'tcpdump' ? 'listening on eth0, link-type EN10MB\n12:00:01.220 IP 192.168.1.10.54321 > 45.33.32.156.80: Flags [S]' :
-        base === 'curl' ? 'HTTP/1.1 200 OK\nContent-Type: text/html\n<h1>Kali command reference</h1>' :
-        '[+] target: ' + (arg || 'demo.local') + '\n[+] scanning...\n[+] ' + t('termResults', { n: 4 })));
-      termText(t('terminalTip'), 'dim');
+    if (base === 'search' || base === 'findcmd') {
+      if (!arg) { termLine('usage: search <query>', 'error'); return; }
+      var sc = window.KaliCommon && window.KaliCommon.commandScore;
+      var founds = commands().map(function(c){ return {c:c,s: sc?sc(c,arg): (c.name.indexOf(arg.toLowerCase())!==-1?1:0)}; })
+        .filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;}).slice(0,10).map(function(x){return x.c;});
+      if (!founds.length) { termLine('topilmadi: ' + esc(arg), 'error'); return; }
+      termText(founds.length + ' ta natija:', 'accent');
+      founds.forEach(function(c){ termLine('<button type="button" class="term-open" data-open="' + esc(c.id) + '">' + esc(c.name) + '</button> — ' + esc(local(c.desc))); });
+      return;
+    }
+    if (base === 'open' || base === 'man' || base === 'info') {
+      if (!arg) { termLine('usage: open <command>', 'error'); return; }
+      var oc = byId(arg.toLowerCase()) || commands().filter(function(c){return c.name===arg.toLowerCase();})[0];
+      if (!oc) { termLine('topilmadi: ' + esc(arg), 'error'); return; }
+      openModal(oc.id);
+      termText('ochildi: ' + oc.name, 'ok');
+      return;
+    }
+    if (base === 'random') {
+      var list = commands();
+      var pick = list[Math.floor(Math.random()*list.length)];
+      if (pick) { openModal(pick.id); termText('random: ' + pick.name, 'ok'); }
+      return;
+    }
+    if (base === 'fav' || base === 'favs' || base === 'favorites') {
+      var favs = getArray('kali_favs', []).map(function(id){ return byId(id); }).filter(Boolean);
+      if (!favs.length) { termText(t('savedEmpty') || 'Sevimlilar yo\'q', 'dim'); return; }
+      termText('Sevimlilar (' + favs.length + '):', 'accent');
+      favs.forEach(function(c){ termLine('<button type="button" class="term-open" data-open="' + esc(c.id) + '">' + esc(c.name) + '</button> — ' + esc(local(c.desc))); });
+      return;
+    }
+    if (base === 'theme') {
+      var btn = document.querySelector('[data-a11y="theme"]');
+      if (btn) { btn.click(); termText('theme toggled', 'ok'); } else { termText('theme control topilmadi', 'error'); }
+      return;
+    }
+    if (base === 'lang') {
+      var L = (arg || '').toLowerCase();
+      if (['uz','ru','en'].indexOf(L) === -1) { termLine('usage: lang uz|ru|en', 'error'); return; }
+      if (window.I18N) { window.I18N.setLang(L); termText('lang: ' + L.toUpperCase(), 'ok'); }
       return;
     }
 
@@ -524,8 +595,10 @@
     }
 
     termLine('bash: ' + esc(base) + ': command not found', 'error');
-    var guess = commands().filter(function (c) { return c.name.indexOf(base.slice(0, 2)) === 0; }).slice(0, 3);
-    termText(t('terminalNotFound') + (guess.length ? ' → ' + guess.map(function (c) { return c.name; }).join(', ') : ''), 'dim');
+    var q = base.toLowerCase();
+    var guess = commands().filter(function (c) { return c.name.indexOf(q) !== -1 || q.indexOf(c.name) !== -1; }).slice(0, 4);
+    if (!guess.length) guess = commands().filter(function (c) { return c.name.indexOf(q.slice(0, 2)) === 0; }).slice(0, 4);
+    termText(t('terminalNotFound') + (guess.length ? ' → ' + guess.map(function (c) { return c.name; }).join(', ') : '. "help" yozing.'), 'dim');
   }
 
   function termComplete() {
@@ -575,6 +648,9 @@
         e.preventDefault(); termComplete();
       } else if (e.ctrlKey && e.key.toLowerCase() === 'l') {
         e.preventDefault(); $('#termBody').innerHTML = ''; termBanner();
+      } else if (e.key === 'Escape') {
+        if (input.value) { input.value = ''; e.preventDefault(); e.stopPropagation(); }
+        else { input.blur(); }
       }
     });
 
