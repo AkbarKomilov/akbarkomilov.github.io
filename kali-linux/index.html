@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23ef3b2c'/%3E%3Cpath d='M20 14v36M20 32l22-18M20 32l22 18' fill='none' stroke='white' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://kvdb.io https://ipapi.co https://ipwho.is https://api.qrserver.com; base-uri 'self'; form-action 'self'">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="quiz.css">
@@ -176,6 +176,48 @@
           <p data-i18n="mobileSectionSub">Kali Linux mobil qurilmalarda: telefonga to'liq Kali o'rnating (NetHunter Pro) yoki Android qurilmada NetHunter'dan foydalaning.</p>
         </div>
 
+        <div class="mobile-choose" aria-label="Mobile options">
+          <article class="mobile-choose__card">
+            <span class="mobile-choose__tag" data-i18n="mobileTagPhone">Telefon uchun</span>
+            <h3 data-i18n="mobileChooseProTitle">NetHunter Pro</h3>
+            <p data-i18n="mobileChooseProDesc">Qo‘llab-quvvatlanadigan qurilmada to‘liq Kali Linux (mainline). Telefoningiz Kali bo‘lib ishlaydi.</p>
+            <a class="btn btn--red btn--sm" href="https://www.kali.org/get-kali/#kali-mobile" target="_blank" rel="noopener noreferrer" data-i18n="mobileDownload">Kali NetHunter Pro yuklab olish</a>
+          </article>
+          <article class="mobile-choose__card">
+            <span class="mobile-choose__tag mobile-choose__tag--alt" data-i18n="mobileTagAndroid">Android uchun</span>
+            <h3 data-i18n="mobileChooseNhTitle">Kali NetHunter (Android)</h3>
+            <p data-i18n="mobileChooseNhDesc">Android ustida Kali muhit va vositalar. Root/rootless rejimlar, qurilmaga qarab.</p>
+            <a class="btn btn--ghost btn--sm" href="https://www.kali.org/get-kali/#kali-mobile" target="_blank" rel="noopener noreferrer" data-i18n="mobileGetAndroid">NetHunter (Android) olish</a>
+          </article>
+          <article class="mobile-choose__card">
+            <span class="mobile-choose__tag" data-i18n="mobileTagNews">Yangiliklar</span>
+            <h3 data-i18n="mobileNewsTitle">Mobile yangiliklari</h3>
+            <p data-i18n="mobileNewsSub">Rasmiy Kali blogidan mobil yo‘nalish bo‘yicha muhim yangilanishlar.</p>
+            <a class="btn btn--ghost btn--sm" href="https://www.kali.org/blog/" target="_blank" rel="noopener noreferrer" data-i18n="mobileAllNews">Barcha yangiliklar</a>
+          </article>
+        </div>
+
+        <div class="mobile-choose" aria-label="Mobile options">
+          <article class="mobile-choose__card">
+            <span class="mobile-choose__tag" data-i18n="mobileTagPhone">Telefon uchun</span>
+            <h3 data-i18n="mobileChooseProTitle">NetHunter Pro</h3>
+            <p data-i18n="mobileChooseProDesc">Qo‘llab-quvvatlanadigan qurilmada to‘liq Kali Linux (mainline). Telefoningiz Kali bo‘lib ishlaydi.</p>
+            <a class="btn btn--red btn--sm" href="https://www.kali.org/get-kali/#kali-mobile" target="_blank" rel="noopener noreferrer" data-i18n="mobileDownload">Kali NetHunter Pro yuklab olish</a>
+          </article>
+          <article class="mobile-choose__card">
+            <span class="mobile-choose__tag mobile-choose__tag--alt" data-i18n="mobileTagAndroid">Android uchun</span>
+            <h3 data-i18n="mobileChooseNhTitle">Kali NetHunter (Android)</h3>
+            <p data-i18n="mobileChooseNhDesc">Android ustida Kali muhit va vositalar. Root/rootless rejimlar, qurilmaga qarab.</p>
+            <a class="btn btn--ghost btn--sm" href="https://www.kali.org/get-kali/#kali-mobile" target="_blank" rel="noopener noreferrer" data-i18n="mobileGetAndroid">NetHunter (Android) olish</a>
+          </article>
+          <article class="mobile-choose__card">
+            <span class="mobile-choose__tag" data-i18n="mobileTagNews">Yangiliklar</span>
+            <h3 data-i18n="mobileNewsTitle">Mobile yangiliklari</h3>
+            <p data-i18n="mobileNewsSub">Rasmiy Kali blogidan mobil yo‘nalish bo‘yicha muhim yangilanishlar.</p>
+            <a class="btn btn--ghost btn--sm" href="https://www.kali.org/blog/" target="_blank" rel="noopener noreferrer" data-i18n="mobileAllNews">Barcha yangiliklar</a>
+          </article>
+        </div>
+
         <div class="mobile-promo">
           <div>
             <div class="kicker">NETHUNTER PRO</div>
@@ -216,6 +258,40 @@
               <a class="btn btn--ghost btn--sm" href="wallpaper-desktop.png" download data-i18n="mobileWallDesktop">Desktop (1920x1080)</a>
             </div>
           </div>
+        </div>
+
+        <div class="mobile-news" id="mobileNews">
+          <div class="mobile-news__head">
+            <div>
+              <div class="kicker" data-i18n="mobileNewsKicker">YANGILIKLAR</div>
+              <h3 data-i18n="mobileNewsTitle2">Mobile yo‘nalishi yangiliklari</h3>
+              <p data-i18n="mobileNewsDesc">NetHunter Pro, Kali Linux va mobil pentest bo‘yicha rasmiy yangiliklar. Havolalar kali.org ga olib boradi.</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="https://www.kali.org/blog/" target="_blank" rel="noopener noreferrer" data-i18n="mobileAllNews">Barcha yangiliklar</a>
+          </div>
+          <div class="mobile-news__grid">
+            <a class="news-card" href="https://www.kali.org/blog/kali-linux-2026-1-release/" target="_blank" rel="noopener noreferrer">
+              <span class="news-card__meta">2026-03-25 · Kali Blog</span>
+              <strong data-i18n="mobileNews1Title">Kali Linux 2026.1 — 2026 mavzusi va yangilanishlar</strong>
+              <span data-i18n="mobileNews1Desc">Yangi yil relizi: BackTrack merosi, yangilangan muhit va vositalar.</span>
+            </a>
+            <a class="news-card" href="https://www.kali.org/blog/kali-linux-2025-4-release/" target="_blank" rel="noopener noreferrer">
+              <span class="news-card__meta">2025-12-12 · Kali Blog</span>
+              <strong data-i18n="mobileNews2Title">Kali Linux 2025.4 — Desktop, Wayland, Halloween mode</strong>
+              <span data-i18n="mobileNews2Desc">Desktop/Wayland yaxshilanishlari, 3 ta yangi vosita, NetHunter yangilanishlari.</span>
+            </a>
+            <a class="news-card" href="https://www.kali.org/blog/kali-linux-2025-3-release/" target="_blank" rel="noopener noreferrer">
+              <span class="news-card__meta">2025-09-23 · Kali Blog</span>
+              <strong data-i18n="mobileNews3Title">Kali Linux 2025.3 — Vagrant to‘xtatildi, yangi vositalar</strong>
+              <span data-i18n="mobileNews3Desc">10 ta yangi vosita va platforma yangilanishlari. Mobil qurilmalar uchun image’larni rasmiy sahifadan oling.</span>
+            </a>
+            <a class="news-card" href="https://www.kali.org/blog/" target="_blank" rel="noopener noreferrer">
+              <span class="news-card__meta">kali.org/blog</span>
+              <strong data-i18n="mobileNews4Title">Ko‘proq yangiliklar va e’lonlar</strong>
+              <span data-i18n="mobileNews4Desc">NetHunter, kernel, vositalar va relizlar bo‘yicha to‘liq arxiv.</span>
+            </a>
+          </div>
+          <p class="mobile-news__note" data-i18n="mobileNewsNote">Eslatma: yangiliklar rasmiy Kali blogida e’lon qilinadi. Qurilmangiz uchun mos obrazni har doim rasmiy “Get Kali / Mobile” sahifasidan yuklang.</p>
         </div>
 
         <div style="margin-top:34px;">
@@ -617,7 +693,7 @@
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
   <button type="button" class="to-top" id="toTop" data-i18n-title="toTopHint" aria-label="↑" title="Yuqoriga">↑</button>
 
-  <script defer src="i18n.js?v=22"></script>
+  <script defer src="i18n.js?v=23"></script>
   <script defer src="common.js"></script>
   <script defer src="visits.js"></script>
   <script defer src="feedback.js"></script>
