@@ -165,6 +165,12 @@ window.LINUX_COMMANDS = [
         "uz": "Log papkasidagi fayllarni yangidan eskiga qarab chiqarish",
         "ru": "Файлы папки логов от новых к старым",
         "en": "List log files from newest to oldest"
+      },
+      {
+        "cmd": "ls -lhS",
+        "uz": "Fayllarni hajmi bo‘yicha saralab ko‘rsatish",
+        "ru": "Показать файлы с сортировкой по размеру",
+        "en": "List files sorted by size"
       }
     ]
   },
@@ -381,6 +387,12 @@ window.LINUX_COMMANDS = [
         "uz": "Fayl vaqtini aniq sanaga o'rnatish",
         "ru": "Установить точное время файла",
         "en": "Set a file's timestamp to a specific date"
+      },
+      {
+        "cmd": "touch notes.txt todo.txt",
+        "uz": "Bir nechta bo‘sh fayl yaratish",
+        "ru": "Создать несколько пустых файлов",
+        "en": "Create multiple empty files"
       }
     ]
   },
@@ -432,6 +444,12 @@ window.LINUX_COMMANDS = [
         "uz": "Ikki faylni birlashtirib yangi fayl yaratish",
         "ru": "Объединить два файла в новый",
         "en": "Combine two files into a new one"
+      },
+      {
+        "cmd": "cat -n config.txt",
+        "uz": "Qator raqamlari bilan ko‘rsatish",
+        "ru": "Показать с номерами строк",
+        "en": "Show with line numbers"
       }
     ]
   },
@@ -540,6 +558,18 @@ window.LINUX_COMMANDS = [
         "uz": "Joriy papkadagi yirik fayllarni topish",
         "ru": "Найти большие файлы в текущей папке",
         "en": "Find large files in the current folder"
+      },
+      {
+        "cmd": "find /var/log -type f -name \"*.log\" -size +10M",
+        "uz": "10MB dan katta log fayllarni topish",
+        "ru": "Найти логи больше 10 МБ",
+        "en": "Find log files larger than 10MB"
+      },
+      {
+        "cmd": "find . -mtime -1 -type f",
+        "uz": "Oxirgi 1 kunda o‘zgargan fayllar",
+        "ru": "Файлы, изменённые за последний день",
+        "en": "Files modified in the last day"
       }
     ]
   },
@@ -630,6 +660,12 @@ window.LINUX_COMMANDS = [
         "uz": "Hozir qayerda ekanligingizni bilish",
         "ru": "Узнать, где вы находитесь",
         "en": "Find out where you are"
+      },
+      {
+        "cmd": "pwd -P",
+        "uz": "Symlink emas, haqiqiy yo'lni ko'rsatadi",
+        "ru": "Показать реальный путь без симлинков",
+        "en": "Show physical path without symlinks"
       }
     ]
   },
@@ -732,6 +768,18 @@ window.LINUX_COMMANDS = [
         "uz": "Butun yo'l bo'ylab papkalar yaratish",
         "ru": "Создать всю цепочку папок сразу",
         "en": "Create the whole chain of directories"
+      },
+      {
+        "cmd": "mkdir -p project/{src,logs,backup}",
+        "uz": "Bir nechta ichma-ich papka yaratish",
+        "ru": "Создать несколько вложенных папок",
+        "en": "Create nested folders at once"
+      },
+      {
+        "cmd": "mkdir -p reports/2026/dec",
+        "uz": "Ichma-ich papkalarni bir komandada yaratish",
+        "ru": "Создать вложенные папки одной командой",
+        "en": "Create nested directories in one command"
       }
     ]
   },
@@ -853,6 +901,18 @@ window.LINUX_COMMANDS = [
         "uz": "Ishlayotgan nginx jarayonlarini filtrlash",
         "ru": "Отфильтровать запущенные процессы nginx",
         "en": "Filter running nginx processes"
+      },
+      {
+        "cmd": "grep -RIn \"password\" /etc 2>/dev/null",
+        "uz": "/etc ichidan “password” so‘zini qidirish",
+        "ru": "Искать слово password в /etc",
+        "en": "Search for “password” inside /etc"
+      },
+      {
+        "cmd": "journalctl -u ssh | grep \"Failed\"",
+        "uz": "SSH muvaffaqiyatsiz urinishlarini filtrlash",
+        "ru": "Отфильтровать неудачные попытки SSH",
+        "en": "Filter failed SSH attempts"
       }
     ]
   },
@@ -910,6 +970,12 @@ window.LINUX_COMMANDS = [
         "uz": "Zaxira nusxa bilan almashtirish",
         "ru": "Замена с созданием резервной копии",
         "en": "Replace with a backup copy"
+      },
+      {
+        "cmd": "sed -n '1,10p' file.txt",
+        "uz": "1-10 qatorlarni chiqarish",
+        "ru": "Вывести строки 1-10",
+        "en": "Print lines 1-10"
       }
     ]
   },
@@ -967,6 +1033,12 @@ window.LINUX_COMMANDS = [
         "uz": "Disk foydalanish foizi va yo'lini ko'rsatish",
         "ru": "Процент заполнения и путь для дисков",
         "en": "Show disk usage percentage and path"
+      },
+      {
+        "cmd": "awk -F: '{print $1}' /etc/passwd | head",
+        "uz": "/etc/passwd dan user nomlarini olish",
+        "ru": "Получить имена пользователей из /etc/passwd",
+        "en": "Extract usernames from /etc/passwd"
       }
     ]
   },
@@ -1012,6 +1084,18 @@ window.LINUX_COMMANDS = [
         "uz": "Log faylining dastlabki 20 qatori",
         "ru": "Первые 20 строк лога",
         "en": "First 20 lines of a log file"
+      },
+      {
+        "cmd": "head -n 20 /var/log/syslog",
+        "uz": "Log faylining birinchi 20 qatorini ko'rish",
+        "ru": "Показать первые 20 строк лога",
+        "en": "Show first 20 lines of a log file"
+      },
+      {
+        "cmd": "dmesg | head -n 15",
+        "uz": "Yadro xabarlarining boshini ko‘rish",
+        "ru": "Показать начало сообщений ядра",
+        "en": "Show the beginning of kernel messages"
       }
     ]
   },
@@ -1063,6 +1147,18 @@ window.LINUX_COMMANDS = [
         "uz": "Oxirgi 100 qatorni o'qish",
         "ru": "Прочитать последние 100 строк",
         "en": "Read the last 100 lines"
+      },
+      {
+        "cmd": "tail -n 50 /var/log/auth.log",
+        "uz": "Oxirgi 50 ta autentifikatsiya logini ko‘rish",
+        "ru": "Показать последние 50 строк auth.log",
+        "en": "Show last 50 auth log lines"
+      },
+      {
+        "cmd": "tail -f /var/log/apache2/access.log",
+        "uz": "Veb-server logini real vaqtda kuzatish",
+        "ru": "Следить за логом веб-сервера в реальном времени",
+        "en": "Follow web server log in real time"
       }
     ]
   },
@@ -1114,6 +1210,12 @@ window.LINUX_COMMANDS = [
         "uz": "Joriy papkadagi elementlar soni",
         "ru": "Количество элементов в папке",
         "en": "Number of items in the current folder"
+      },
+      {
+        "cmd": "grep -R \"TODO\" . | wc -l",
+        "uz": "TODO lar sonini sanash",
+        "ru": "Посчитать количество TODO",
+        "en": "Count TODO occurrences"
       }
     ]
   },
@@ -1170,6 +1272,12 @@ window.LINUX_COMMANDS = [
         "uz": "Foydalanuvchilar ro'yxatini alifbo bo'yicha",
         "ru": "Список пользователей по алфавиту",
         "en": "Sort the user list alphabetically"
+      },
+      {
+        "cmd": "sort -t: -k3 -n /etc/passwd | head",
+        "uz": "UID bo‘yicha saralash",
+        "ru": "Сортировка по UID",
+        "en": "Sort by UID"
       }
     ]
   },
@@ -1214,6 +1322,12 @@ window.LINUX_COMMANDS = [
         "uz": "Eng ko'p takrorlangan IP larni topish",
         "ru": "Найти чаще всего встречающиеся IP",
         "en": "Find the most frequent IPs"
+      },
+      {
+        "cmd": "cat access.log | cut -d\" \" -f1 | sort | uniq -c | sort -nr | head",
+        "uz": "Eng ko‘p uchragan IP larni topish (log tahlil)",
+        "ru": "Найти самые частые IP в логе",
+        "en": "Find most frequent IPs in a log"
       }
     ]
   },
@@ -1373,6 +1487,18 @@ window.LINUX_COMMANDS = [
         "uz": "Butun sayt papkasiga standart ruxsat berish",
         "ru": "Стандартные права для всей папки сайта",
         "en": "Set standard permissions on the whole site folder"
+      },
+      {
+        "cmd": "chmod 600 id_rsa",
+        "uz": "SSH kalitiga faqat egasi o‘qish/yozish ruxsati",
+        "ru": "Дать ключу SSH права только владельцу",
+        "en": "Give SSH key owner-only read/write permissions"
+      },
+      {
+        "cmd": "chmod u+x script.sh",
+        "uz": "Skriptni bajariladigan qilish",
+        "ru": "Сделать скрипт исполняемым",
+        "en": "Make a script executable"
       }
     ]
   },
@@ -1424,6 +1550,12 @@ window.LINUX_COMMANDS = [
         "uz": "Fayl egasini alice qilish",
         "ru": "Сделать владельцем alice",
         "en": "Make alice the file owner"
+      },
+      {
+        "cmd": "sudo chown -R kali:kali /opt/tools",
+        "uz": "Papka egasini rekursiv o‘zgartirish",
+        "ru": "Рекурсивно сменить владельца папки",
+        "en": "Recursively change folder owner"
       }
     ]
   },
@@ -1514,6 +1646,12 @@ window.LINUX_COMMANDS = [
         "uz": "Tizimga kim sifatida kirganingizni bilish",
         "ru": "Узнать, под кем вы вошли",
         "en": "See which user you are logged in as"
+      },
+      {
+        "cmd": "whoami && id",
+        "uz": "Joriy foydalanuvchi va UID/GID ni ko‘rish",
+        "ru": "Показать текущего пользователя и UID/GID",
+        "en": "Show current user and UID/GID"
       }
     ]
   },
@@ -1734,6 +1872,12 @@ window.LINUX_COMMANDS = [
         "uz": "Jarayonlar ota-bola munosabatini ko'rish",
         "ru": "Дерево процессов",
         "en": "View the process tree"
+      },
+      {
+        "cmd": "ps aux --sort=-%mem | head",
+        "uz": "Eng ko‘p xotira yeyotgan jarayonlar",
+        "ru": "Процессы, потребляющие больше всего памяти",
+        "en": "Top memory-consuming processes"
       }
     ]
   },
@@ -1786,6 +1930,12 @@ window.LINUX_COMMANDS = [
         "uz": "Rangli va interaktiv ko'rinish (o'rnatilgan bo'lsa)",
         "ru": "Цветной интерактивный вид (если установлен)",
         "en": "Colorful interactive view (if installed)"
+      },
+      {
+        "cmd": "top -o %CPU",
+        "uz": "CPU bo‘yicha saralangan ko‘rinish",
+        "ru": "Сортировка по CPU",
+        "en": "Sort view by CPU"
       }
     ]
   },
@@ -1887,6 +2037,12 @@ window.LINUX_COMMANDS = [
         "uz": "Ma'lum skriptni ishga tushirgan barcha jarayonlarni tugatish",
         "ru": "Завершить все процессы с этим скриптом",
         "en": "Kill all processes running a given script"
+      },
+      {
+        "cmd": "pkill -f python3",
+        "uz": "Nomida python3 bor jarayonlarni to‘xtatish",
+        "ru": "Остановить процессы с python3 в имени",
+        "en": "Stop processes matching python3"
       }
     ]
   },
@@ -1943,6 +2099,12 @@ window.LINUX_COMMANDS = [
         "cmd": "systemctl status ssh",
         "uz": "SSH xizmati holatini tekshirish",
         "ru": "Проверить состояние SSH",
+        "en": "Check SSH service status"
+      },
+      {
+        "cmd": "systemctl status ssh --no-pager",
+        "uz": "SSH servis holatini ko‘rish",
+        "ru": "Проверить статус сервиса SSH",
         "en": "Check SSH service status"
       }
     ]
@@ -2040,6 +2202,12 @@ window.LINUX_COMMANDS = [
         "uz": "Server qancha ishlayotganini tekshirish",
         "ru": "Проверить, как долго работает сервер",
         "en": "Check how long the server has been running"
+      },
+      {
+        "cmd": "uptime -p",
+        "uz": "Tizim qancha vaqtdan beri yoniq (chiroyli)",
+        "ru": "Сколько система работает (красиво)",
+        "en": "Pretty uptime since boot"
       }
     ]
   },
@@ -2085,6 +2253,12 @@ window.LINUX_COMMANDS = [
         "uz": "Qancha xotira bo'sh ekanligini bilish",
         "ru": "Узнать количествo свободной памяти",
         "en": "Find out how much memory is free"
+      },
+      {
+        "cmd": "free -h --si",
+        "uz": "Xotirani o‘nlik (SI) birliklarda ko‘rsatish",
+        "ru": "Показать память в десятичных единицах",
+        "en": "Show memory in SI units"
       }
     ]
   },
@@ -2136,6 +2310,12 @@ window.LINUX_COMMANDS = [
         "uz": "Zaxira fayl nomi uchun vaqt belgisi",
         "ru": "Метка времени для имени backup-файла",
         "en": "Timestamp for a backup filename"
+      },
+      {
+        "cmd": "date \"+%Y-%m-%d %H:%M:%S\"",
+        "uz": "Sana/vaqtni formatlab chiqarish",
+        "ru": "Вывести дату/время в формате",
+        "en": "Print formatted date/time"
       }
     ]
   },
@@ -2181,6 +2361,18 @@ window.LINUX_COMMANDS = [
         "uz": "Ilgari ishlatgan SSH buyruqlarini topish",
         "ru": "Найти использованные команды SSH",
         "en": "Find previously used SSH commands"
+      },
+      {
+        "cmd": "!45",
+        "uz": "Tarixdagi 45-buyruqni qayta ishga tushirish",
+        "ru": "Повторить команду №45 из истории",
+        "en": "Re-run command #45 from history"
+      },
+      {
+        "cmd": "history -c",
+        "uz": "Buyruqlar tarixini tozalash",
+        "ru": "Очистить историю команд",
+        "en": "Clear command history"
       }
     ]
   },
@@ -2277,6 +2469,12 @@ window.LINUX_COMMANDS = [
         "uz": "4 ta paket bilan internetni tekshirish",
         "ru": "Проверить интернет 4 пакетами",
         "en": "Check internet connectivity with 4 packets"
+      },
+      {
+        "cmd": "ping -c 10 8.8.8.8",
+        "uz": "10 ta paket yuborib sifatni tekshirish",
+        "ru": "Отправить 10 пакетов для проверки качества",
+        "en": "Send 10 packets to check quality"
       }
     ]
   },
@@ -2341,6 +2539,12 @@ window.LINUX_COMMANDS = [
         "uz": "Faylni yuklab olish",
         "ru": "Скачать файл",
         "en": "Download a file"
+      },
+      {
+        "cmd": "curl -X POST -d \"u=admin&p=test\" http://localhost/login",
+        "uz": "POST so‘rov yuborish (test)",
+        "ru": "Отправить POST-запрос (тест)",
+        "en": "Send a POST request (test)"
       }
     ]
   },
@@ -2398,6 +2602,12 @@ window.LINUX_COMMANDS = [
         "uz": "Standart shlyuz (gateway) ni ko'rish",
         "ru": "Посмотреть шлюз по умолчанию",
         "en": "View the default gateway"
+      },
+      {
+        "cmd": "ip -br a",
+        "uz": "Interfeyslarni qisqa va qulay ko‘rinishda",
+        "ru": "Краткий удобный вывод интерфейсов",
+        "en": "Brief, clean interface summary"
       }
     ]
   },
@@ -2455,6 +2665,12 @@ window.LINUX_COMMANDS = [
         "uz": "Qaysi xizmat qaysi portni tinglayotganini ko'rish",
         "ru": "Какая служба слушает какой порт",
         "en": "See which service is listening on which port"
+      },
+      {
+        "cmd": "ss -tulnp | grep 80",
+        "uz": "80-portni kim tinglayotganini topish",
+        "ru": "Найти процесс, слушающий порт 80",
+        "en": "Find which process listens on port 80"
       }
     ]
   },
@@ -2512,6 +2728,18 @@ window.LINUX_COMMANDS = [
         "uz": "Kalit va maxsus port bilan ulanish",
         "ru": "Подключение с ключом и нестандартным портом",
         "en": "Connect with a key and a custom port"
+      },
+      {
+        "cmd": "ssh -i ~/.ssh/id_rsa user@10.10.10.10",
+        "uz": "Kalit bilan SSH ulanish",
+        "ru": "Подключение по SSH с ключом",
+        "en": "SSH connect using a key"
+      },
+      {
+        "cmd": "ssh -p 2222 user@host",
+        "uz": "Boshqa port orqali ulanish",
+        "ru": "Подключение по нестандартному порту",
+        "en": "Connect using a custom port"
       }
     ]
   },
@@ -2614,6 +2842,12 @@ window.LINUX_COMMANDS = [
         "uz": "Faqat asosiy bo'lim",
         "ru": "Только корневой раздел",
         "en": "Root partition only"
+      },
+      {
+        "cmd": "df -hT",
+        "uz": "Disk bo‘sh joyi va fayl tizimi turi",
+        "ru": "Свободное место и тип ФС",
+        "en": "Free space and filesystem type"
       }
     ]
   },
@@ -2671,6 +2905,12 @@ window.LINUX_COMMANDS = [
         "uz": "/var ichidagi eng katta papkalar",
         "ru": "Самые большие папки внутри /var",
         "en": "The largest folders inside /var"
+      },
+      {
+        "cmd": "du -sh * | sort -h",
+        "uz": "Joriy papkadagi hajmlarni saralash",
+        "ru": "Отсортировать размеры в текущей папке",
+        "en": "Sort sizes in current directory"
       }
     ]
   },
@@ -2715,6 +2955,12 @@ window.LINUX_COMMANDS = [
         "uz": "Qaysi disk qayerga o'rnatilganini ko'rish",
         "ru": "Узнать, куда смонтирован диск",
         "en": "See where each disk is mounted"
+      },
+      {
+        "cmd": "lsblk -o NAME,SIZE,TYPE,MOUNTPOINT,FSTYPE",
+        "uz": "Kerakli ustunlar bilan disklarni ko‘rsatish",
+        "ru": "Показать диски с нужными столбцами",
+        "en": "Show disks with selected columns"
       }
     ]
   },
@@ -2778,6 +3024,18 @@ window.LINUX_COMMANDS = [
         "uz": "Arxivni ochish",
         "ru": "Распаковать архив",
         "en": "Extract an archive"
+      },
+      {
+        "cmd": "tar -czvf logs.tar.gz /var/log",
+        "uz": "Loglarni gzip arxivga joylash",
+        "ru": "Упаковать логи в gzip-архив",
+        "en": "Pack logs into a gzip archive"
+      },
+      {
+        "cmd": "tar -xvf archive.tar -C /tmp",
+        "uz": "Arxivni /tmp ga chiqarish",
+        "ru": "Распаковать архив в /tmp",
+        "en": "Extract archive to /tmp"
       }
     ]
   },
@@ -2823,6 +3081,12 @@ window.LINUX_COMMANDS = [
         "uz": "Loyiha papkasini zip qilish",
         "ru": "Запаковать папку проекта",
         "en": "Zip a project folder"
+      },
+      {
+        "cmd": "zip -r backup.zip project/",
+        "uz": "Papka ni zip qilib arxivlash",
+        "ru": "Заархивировать папку в zip",
+        "en": "Zip a folder recursively"
       }
     ]
   },
@@ -2867,6 +3131,12 @@ window.LINUX_COMMANDS = [
         "uz": "Arxivni alohida papkaga ochish",
         "ru": "Распаковать в отдельную папку",
         "en": "Extract into a separate folder"
+      },
+      {
+        "cmd": "unzip -l backup.zip",
+        "uz": "Arxiv ichini ochmasdan ko‘rish",
+        "ru": "Просмотреть содержимое архива без распаковки",
+        "en": "List archive contents without extracting"
       }
     ]
   },
@@ -2982,6 +3252,12 @@ window.LINUX_COMMANDS = [
         "uz": "Yuklab olingan .deb faylni o'rnatish",
         "ru": "Установить скачанный .deb-файл",
         "en": "Install a downloaded .deb file"
+      },
+      {
+        "cmd": "dpkg -L nmap",
+        "uz": "Paket o‘rnatgan fayllar ro‘yxati",
+        "ru": "Список файлов, установленных пакетом",
+        "en": "List files installed by a package"
       }
     ]
   },
@@ -3136,6 +3412,12 @@ window.LINUX_COMMANDS = [
         "uz": "Python qayerda o'rnatilganini bilish",
         "ru": "Узнать, где установлен Python",
         "en": "Find out where Python is installed"
+      },
+      {
+        "cmd": "which python3 nmap",
+        "uz": "Bir nechta dastur yo‘lini tekshirish",
+        "ru": "Проверить пути нескольких программ",
+        "en": "Check paths of multiple programs"
       }
     ]
   },
@@ -3193,6 +3475,12 @@ window.LINUX_COMMANDS = [
         "uz": "Har bir URL uchun alohida so'rov",
         "ru": "Отдельный запрос для каждого URL",
         "en": "One separate request per URL"
+      },
+      {
+        "cmd": "find . -name '*.tmp' -print0 | xargs -0 rm -f",
+        "uz": "Topilgan .tmp fayllarni xavfsiz o‘chirish",
+        "ru": "Безопасно удалить найденные .tmp файлы",
+        "en": "Safely delete found .tmp files"
       }
     ]
   },
@@ -3476,6 +3764,12 @@ window.LINUX_COMMANDS = [
         "uz": "Xabar bilan commit yaratish",
         "ru": "Создать коммит с сообщением",
         "en": "Create a commit with a message"
+      },
+      {
+        "cmd": "git commit -am \"Fix login bug\"",
+        "uz": "Kuzatilayotgan o‘zgarishlarni qo‘shib commit qilish",
+        "ru": "Закоммитить отслеживаемые изменения сразу",
+        "en": "Stage tracked changes and commit in one step"
       }
     ]
   },
@@ -3521,6 +3815,12 @@ window.LINUX_COMMANDS = [
         "uz": "O'zgarishlarni GitHub ga yuborish",
         "ru": "Отправить изменения на GitHub",
         "en": "Push changes to GitHub"
+      },
+      {
+        "cmd": "git push -u origin main",
+        "uz": "Birinchi push va upstream o‘rnatish",
+        "ru": "Первый push с установкой upstream",
+        "en": "First push and set upstream"
       }
     ]
   },
@@ -3560,6 +3860,12 @@ window.LINUX_COMMANDS = [
         "uz": "Eng so'nggi o'zgarishlarni olish",
         "ru": "Получить последние изменения",
         "en": "Get the latest changes"
+      },
+      {
+        "cmd": "git pull --rebase origin main",
+        "uz": "Rebase bilan yangilash (toza tarix)",
+        "ru": "Обновить с rebase (чистая история)",
+        "en": "Update with rebase (clean history)"
       }
     ]
   },
@@ -3624,6 +3930,18 @@ window.LINUX_COMMANDS = [
         "uz": "Tarmoqdagi tirik xostlarni topish",
         "ru": "Найти активные хосты в сети",
         "en": "Find live hosts on the network"
+      },
+      {
+        "cmd": "nmap -sC -sV -oN scan.txt 10.10.10.10",
+        "uz": "Skript+versiya skanini faylga saqlash",
+        "ru": "Скан с версиями/скриптами и сохранением в файл",
+        "en": "Version/script scan saved to file"
+      },
+      {
+        "cmd": "nmap -p 1-1000 192.168.1.0/24",
+        "uz": "Tarmoqdagi hostlarda 1-1000 portlarni tekshirish",
+        "ru": "Проверить порты 1-1000 по подсети",
+        "en": "Scan ports 1-1000 across a subnet"
       }
     ],
     "notice": {
@@ -3750,6 +4068,12 @@ window.LINUX_COMMANDS = [
         "uz": "Trafikni keyinchalik tahlil qilish uchun saqlash",
         "ru": "Сохранить трафик для последующего анализа",
         "en": "Save traffic for later analysis"
+      },
+      {
+        "cmd": "tcpdump -i eth0 -nn port 53",
+        "uz": "DNS so‘rovlarini kuzatish",
+        "ru": "Наблюдать DNS-запросы",
+        "en": "Watch DNS queries"
       }
     ],
     "notice": {
@@ -3801,6 +4125,12 @@ window.LINUX_COMMANDS = [
         "uz": "Yozib olingan DNS so'rovlarini ko'rish",
         "ru": "Посмотреть сохранённые DNS-запросы",
         "en": "View captured DNS queries"
+      },
+      {
+        "cmd": "tshark -i eth0 -f \"tcp port 80\"",
+        "uz": "Faqat HTTP (80) trafikni ushlash",
+        "ru": "Захватывать только HTTP (порт 80) трафик",
+        "en": "Capture only HTTP (port 80) traffic"
       }
     ]
   },
@@ -3914,6 +4244,12 @@ window.LINUX_COMMANDS = [
         "uz": "O'z lab serverida SSH parol sinovi",
         "ru": "Проверка SSH-пароля на своём тестовом сервере",
         "en": "Test SSH passwords on your own lab server"
+      },
+      {
+        "cmd": "hydra -L users.txt -P passwords.txt 10.10.10.10 ssh",
+        "uz": "SSH uchun user/pass ro‘yxat bilan test (lab/ruxsat)",
+        "ru": "Тест SSH по спискам user/pass (лаб/разрешение)",
+        "en": "Test SSH with user/pass lists (lab/authorized)"
       }
     ],
     "notice": {
@@ -3964,6 +4300,18 @@ window.LINUX_COMMANDS = [
         "uz": "Lug'at bilan xeshlarni tekshirish",
         "ru": "Проверка хэшей по словарю",
         "en": "Crack hashes with a wordlist"
+      },
+      {
+        "cmd": "john --show hashes.txt",
+        "uz": "Topilgan parollarni ko‘rsatish",
+        "ru": "Показать найденные пароли",
+        "en": "Show cracked passwords"
+      },
+      {
+        "cmd": "john --format=raw-md5 hashes.txt",
+        "uz": "Formatni ko‘rsatib ishga tushirish",
+        "ru": "Запуск с указанием формата",
+        "en": "Run with explicit hash format"
       }
     ],
     "notice": {
@@ -4015,6 +4363,12 @@ window.LINUX_COMMANDS = [
         "uz": "MD5 xeshlarini lug'at bilan tekshirish",
         "ru": "Проверка MD5-хэшей по словарю",
         "en": "Crack MD5 hashes with a wordlist"
+      },
+      {
+        "cmd": "hashcat -m 0 -a 0 hashes.txt /usr/share/wordlists/rockyou.txt",
+        "uz": "MD5 hashlarni wordlist bilan tekshirish",
+        "ru": "Проверить MD5-хэши по словарю",
+        "en": "Check MD5 hashes with a wordlist"
       }
     ],
     "notice": {
@@ -4065,6 +4419,18 @@ window.LINUX_COMMANDS = [
         "uz": "Yozib olingan qo'l ovlash faylini tekshirish (o'z tarmog'ingiz)",
         "ru": "Проверить перехваченный файл в своей сети",
         "en": "Check a captured handshake file (on your own network)"
+      },
+      {
+        "cmd": "aircrack-ng -b AA:BB:CC:DD:EE:FF -w wordlist.txt capture.cap",
+        "uz": "Aniq BSSID bo‘yicha tekshirish (o‘z lab)",
+        "ru": "Проверка по конкретному BSSID (своя лаб.)",
+        "en": "Test specific BSSID (own lab)"
+      },
+      {
+        "cmd": "aircrack-ng capture.cap",
+        "uz": "Capture faylidagi handshake larni ko‘rish",
+        "ru": "Посмотреть handshake в capture-файле",
+        "en": "View handshakes in capture file"
       }
     ],
     "notice": {
@@ -4122,6 +4488,18 @@ window.LINUX_COMMANDS = [
         "uz": "O'z test serveridagi papkalarni topish",
         "ru": "Найти каталоги на своём тестовом сервере",
         "en": "Find directories on your own test server"
+      },
+      {
+        "cmd": "gobuster dir -u http://target -w /usr/share/wordlists/dirb/common.txt -x php,txt",
+        "uz": "Kataloglar va .php/.txt fayllarni qidirish",
+        "ru": "Искать каталоги и файлы .php/.txt",
+        "en": "Find dirs and .php/.txt files"
+      },
+      {
+        "cmd": "gobuster dns -d example.com -w /usr/share/wordlists/dns.txt",
+        "uz": "Subdomenlarni bruteforce qilish",
+        "ru": "Брутфорс поддоменов",
+        "en": "Bruteforce subdomains"
       }
     ],
     "notice": {
@@ -4178,6 +4556,18 @@ window.LINUX_COMMANDS = [
         "uz": "Test serverini skanerlash va natijani saqlash",
         "ru": "Сканировать тестовый сервер и сохранить результат",
         "en": "Scan a test server and save the result"
+      },
+      {
+        "cmd": "nikto -h http://10.10.10.10 -o nikto.txt",
+        "uz": "Skan natijasini faylga saqlash",
+        "ru": "Сохранить результат скана в файл",
+        "en": "Save scan result to file"
+      },
+      {
+        "cmd": "nikto -h https://target -ssl",
+        "uz": "HTTPS saytni skan qilish",
+        "ru": "Сканировать HTTPS-сайт",
+        "en": "Scan an HTTPS site"
       }
     ],
     "notice": {
@@ -4234,6 +4624,18 @@ window.LINUX_COMMANDS = [
         "uz": "O'z laboratoriyasida bazalar ro'yxatini ko'rish",
         "ru": "Посмотреть список баз в своей лаборатории",
         "en": "List databases in your own lab"
+      },
+      {
+        "cmd": "sqlmap -u 'http://target/page.php?id=1' --dbs --batch",
+        "uz": "Mavjud DB nomlarini avtomatik aniqlash (ruxsat bilan)",
+        "ru": "Авто-определение имён БД (с разрешения)",
+        "en": "Auto-enumerate DB names (authorized)"
+      },
+      {
+        "cmd": "sqlmap -u 'http://target/item.php?id=2' --dump -T users --batch",
+        "uz": "Aniq jadvalni dump qilish (faqat ruxsat bilan)",
+        "ru": "Дамп конкретной таблицы (только с разрешения)",
+        "en": "Dump a specific table (authorized only)"
       }
     ],
     "notice": {
@@ -4278,6 +4680,12 @@ window.LINUX_COMMANDS = [
         "uz": "Domen egasi va sana ma'lumotlari",
         "ru": "Информация о владельце и датах домена",
         "en": "Domain owner and date information"
+      },
+      {
+        "cmd": "whois 8.8.8.8",
+        "uz": "IP egasi/tashkilot haqida ma’lumot",
+        "ru": "Информация о владельце IP/организации",
+        "en": "Info about IP owner/organization"
       }
     ]
   },
@@ -4488,6 +4896,12 @@ window.LINUX_COMMANDS = [
         "uz": "Disk bo'limini faqat o'qish uchun o'rnatish",
         "ru": "Смонтировать раздел только для чтения",
         "en": "Mount a partition read-only"
+      },
+      {
+        "cmd": "sudo mount -o loop image.iso /mnt/iso",
+        "uz": "ISO faylni mount qilish",
+        "ru": "Смонтировать ISO-файл",
+        "en": "Mount an ISO file"
       }
     ]
   },
@@ -4539,6 +4953,12 @@ window.LINUX_COMMANDS = [
         "uz": "Qurilma bo'yicha ajratish",
         "ru": "Отключить по имени устройства",
         "en": "Unmount by device name"
+      },
+      {
+        "cmd": "sudo umount -l /mnt/usb",
+        "uz": "Band bo‘lsa ham lazy umount qilish",
+        "ru": "Ленивое размонтирование, если занято",
+        "en": "Lazy unmount when busy"
       }
     ]
   },
@@ -4847,6 +5267,12 @@ window.LINUX_COMMANDS = [
         "uz": "Ikkinchi so'zni olish",
         "ru": "Получить второе слово",
         "en": "Get the second word"
+      },
+      {
+        "cmd": "cut -d: -f1 /etc/passwd | sort | uniq",
+        "uz": "Foydalanuvchi nomlarini noyob ro‘yxat qilish",
+        "ru": "Уникальный список имён пользователей",
+        "en": "Unique list of usernames"
       }
     ]
   },
@@ -4949,6 +5375,12 @@ window.LINUX_COMMANDS = [
         "uz": "Faqat 8 belgidan uzun qatorlar",
         "ru": "Только строки длиннее 8 символов",
         "en": "Strings at least 8 characters long"
+      },
+      {
+        "cmd": "strings /usr/bin/ls | grep -i libc",
+        "uz": "Binary ichidan ma’lum so‘zni qidirish",
+        "ru": "Искать слово внутри бинарника",
+        "en": "Search a word inside a binary"
       }
     ]
   },
@@ -5459,6 +5891,12 @@ window.LINUX_COMMANDS = [
         "uz": "SSH xizmatining so'nggi loglari",
         "ru": "Последние логи службы SSH",
         "en": "Last 20 log lines for the SSH service"
+      },
+      {
+        "cmd": "journalctl -p err -b",
+        "uz": "Faqat xatolarni (joriy boot) ko‘rish",
+        "ru": "Только ошибки текущей загрузки",
+        "en": "Show only errors from current boot"
       }
     ]
   },
@@ -5918,6 +6356,18 @@ window.LINUX_COMMANDS = [
         "uz": "Sahifaning birinchi 5 qatorini ko'rish",
         "ru": "Показать первые 5 строк страницы",
         "en": "Show the first 5 lines of a page"
+      },
+      {
+        "cmd": "wget -c https://example.com/file.iso",
+        "uz": "Uzilgan yuklab olishni davom ettirish",
+        "ru": "Продолжить прерванную загрузку",
+        "en": "Resume an interrupted download"
+      },
+      {
+        "cmd": "wget -qO- https://example.com",
+        "uz": "Sahifani stdout ga chiqarish",
+        "ru": "Вывести страницу в stdout",
+        "en": "Output page to stdout"
       }
     ]
   },
@@ -6429,6 +6879,1467 @@ window.LINUX_COMMANDS = [
         "uz": "1 dan 10 gacha, 3 qadam bilan, vergul bilan",
         "ru": "От 1 до 10 с шагом 3 через запятую",
         "en": "1 to 10 by 3, comma-separated"
+      }
+    ]
+  },
+  {
+    "id": "rsync",
+    "name": "rsync",
+    "syntax": "rsync [options] SRC DEST",
+    "category": "files",
+    "tags": [
+      "sync",
+      "backup",
+      "copy"
+    ],
+    "desc": {
+      "uz": "Fayllarni tez va inkremental sinxronlash (lokal/masofaviy).",
+      "ru": "Быстрая инкрементальная синхронизация файлов (локально/удалённо).",
+      "en": "Fast incremental file sync (local/remote)."
+    },
+    "options": [
+      {
+        "flag": "-a",
+        "uz": "Arxiv rejimi (ruxsat/vaqt saqlanadi)",
+        "ru": "Архивный режим (права/время)",
+        "en": "Archive mode (preserve perms/times)"
+      },
+      {
+        "flag": "-v",
+        "uz": "Batafsil chiqish",
+        "ru": "Подробный вывод",
+        "en": "Verbose output"
+      },
+      {
+        "flag": "-z",
+        "uz": "Uzatuvda siqish",
+        "ru": "Сжатие при передаче",
+        "en": "Compress during transfer"
+      },
+      {
+        "flag": "--delete",
+        "uz": "Manbada yo‘q fayllarni o‘chirish",
+        "ru": "Удалять лишнее в назначении",
+        "en": "Delete extraneous dest files"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "rsync -avz project/ backup/project/",
+        "uz": "Papka ni backup ga sinxronlash",
+        "ru": "Синхронизировать папку в backup",
+        "en": "Sync a folder to backup"
+      },
+      {
+        "cmd": "rsync -avz -e ssh ./site/ user@server:/var/www/site/",
+        "uz": "SSH orqali saytni serverga yuborish",
+        "ru": "Отправить сайт на сервер по SSH",
+        "en": "Upload site to server over SSH"
+      }
+    ]
+  },
+  {
+    "id": "less",
+    "name": "less",
+    "syntax": "less [file]",
+    "category": "text",
+    "tags": [
+      "view",
+      "pager",
+      "log"
+    ],
+    "desc": {
+      "uz": "Katta fayllarni sahifa-sahifa qulay ko'rish.",
+      "ru": "Удобный постраничный просмотр больших файлов.",
+      "en": "Comfortable pager for large files."
+    },
+    "options": [
+      {
+        "flag": "-N",
+        "uz": "Qator raqamlari",
+        "ru": "Номера строк",
+        "en": "Show line numbers"
+      },
+      {
+        "flag": "+F",
+        "uz": "tail -f kabi kuzatish",
+        "ru": "Следить как tail -f",
+        "en": "Follow like tail -f"
+      },
+      {
+        "flag": "/so‘z",
+        "uz": "Ichidan qidirish",
+        "ru": "Поиск внутри",
+        "en": "Search inside"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "less /var/log/syslog",
+        "uz": "Logni sahifalab ko‘rish",
+        "ru": "Постраничный просмотр лога",
+        "en": "Page through a log"
+      },
+      {
+        "cmd": "ps aux | less",
+        "uz": "Jarayonlar ro‘yxatini qulay ko‘rish",
+        "ru": "Удобно просмотреть процессы",
+        "en": "Comfortably view process list"
+      }
+    ]
+  },
+  {
+    "id": "vim",
+    "name": "vim",
+    "syntax": "vim [file]",
+    "category": "text",
+    "tags": [
+      "edit",
+      "editor"
+    ],
+    "desc": {
+      "uz": "Kuchli terminal matn muharriri (i - yozish, :wq - saqlab chiqish).",
+      "ru": "Мощный терминальный текстовый редактор (i — ввод, :wq — сохранить и выйти).",
+      "en": "Powerful terminal text editor (i insert, :wq save & quit)."
+    },
+    "options": [
+      {
+        "flag": "i",
+        "uz": "Kiritish rejimi",
+        "ru": "Режим вставки",
+        "en": "Insert mode"
+      },
+      {
+        "flag": ":wq",
+        "uz": "Saqlab chiqish",
+        "ru": "Сохранить и выйти",
+        "en": "Save and quit"
+      },
+      {
+        "flag": ":q!",
+        "uz": "Saqlamasdan chiqish",
+        "ru": "Выйти без сохранения",
+        "en": "Quit without saving"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "vim /etc/hosts",
+        "uz": "Hosts faylini tahrirlash",
+        "ru": "Редактировать файл hosts",
+        "en": "Edit the hosts file"
+      },
+      {
+        "cmd": "vim +10 script.sh",
+        "uz": "Faylni 10-qatoridan ochish",
+        "ru": "Открыть файл на 10-й строке",
+        "en": "Open file at line 10"
+      }
+    ]
+  },
+  {
+    "id": "masscan",
+    "name": "masscan",
+    "syntax": "masscan [options] <target>",
+    "category": "kali",
+    "tags": [
+      "scan",
+      "ports",
+      "recon"
+    ],
+    "desc": {
+      "uz": "Juda tez port skaneri (katta tarmoqlar uchun). Faqat ruxsat bilan.",
+      "ru": "Очень быстрый сканер портов (для больших сетей). Только с разрешения.",
+      "en": "Very fast port scanner (for large networks). Authorized use only."
+    },
+    "options": [
+      {
+        "flag": "-p",
+        "uz": "Portlar",
+        "ru": "Порты",
+        "en": "Ports"
+      },
+      {
+        "flag": "--rate",
+        "uz": "Paket tezligi",
+        "ru": "Скорость пакетов",
+        "en": "Packet rate"
+      },
+      {
+        "flag": "-oG",
+        "uz": "Grepable chiqish",
+        "ru": "Grepable вывод",
+        "en": "Grepable output"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo masscan 10.10.10.0/24 -p80,443 --rate 1000",
+        "uz": "Tarmoqda 80/443 ni tez skan qilish",
+        "ru": "Быстро просканировать 80/443 в сети",
+        "en": "Fast scan 80/443 across a network"
+      },
+      {
+        "cmd": "sudo masscan 10.10.10.10 -p1-65535 --rate 2000",
+        "uz": "Bitta hostda barcha portlar (tez)",
+        "ru": "Все порты одного хоста (быстро)",
+        "en": "All ports on one host (fast)"
+      }
+    ]
+  },
+  {
+    "id": "netdiscover",
+    "name": "netdiscover",
+    "syntax": "netdiscover [options]",
+    "category": "kali",
+    "tags": [
+      "arp",
+      "recon",
+      "lan"
+    ],
+    "desc": {
+      "uz": "Lokal tarmoqdagi jonli hostlarni ARP orqali topish (faqat ruxsat bilan).",
+      "ru": "Обнаружение активных хостов в локальной сети по ARP (только с разрешения).",
+      "en": "Discover live hosts on local network via ARP (authorized only)."
+    },
+    "options": [
+      {
+        "flag": "-r",
+        "uz": "Tarmoq diapazoni",
+        "ru": "Диапазон сети",
+        "en": "Network range"
+      },
+      {
+        "flag": "-i",
+        "uz": "Interfeys",
+        "ru": "Интерфейс",
+        "en": "Interface"
+      },
+      {
+        "flag": "-P",
+        "uz": "Passiv rejim",
+        "ru": "Пассивный режим",
+        "en": "Passive mode"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo netdiscover -r 192.168.1.0/24",
+        "uz": "Lokal tarmoqdagi qurilmalarni topish",
+        "ru": "Найти устройства в локальной сети",
+        "en": "Find devices in local network"
+      },
+      {
+        "cmd": "sudo netdiscover -i eth0 -P",
+        "uz": "Passiv kuzatish",
+        "ru": "Пассивное наблюдение",
+        "en": "Passive monitoring"
+      }
+    ]
+  },
+  {
+    "id": "arp-scan",
+    "name": "arp-scan",
+    "syntax": "arp-scan [options] <target>",
+    "category": "kali",
+    "tags": [
+      "arp",
+      "scan",
+      "lan"
+    ],
+    "desc": {
+      "uz": "ARP so‘rovlar bilan lokal tarmoqdagi hostlarni aniqlash.",
+      "ru": "Определение хостов в локальной сети ARP-запросами.",
+      "en": "Identify hosts on local network using ARP requests."
+    },
+    "options": [
+      {
+        "flag": "--localnet",
+        "uz": "Lokal tarmoqni skan qilish",
+        "ru": "Сканировать локальную сеть",
+        "en": "Scan local network"
+      },
+      {
+        "flag": "-I",
+        "uz": "Interfeys",
+        "ru": "Интерфейс",
+        "en": "Interface"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo arp-scan --localnet",
+        "uz": "Butun lokal tarmoqni skan qilish",
+        "ru": "Просканировать всю локальную сеть",
+        "en": "Scan the whole local network"
+      },
+      {
+        "cmd": "sudo arp-scan -I eth0 192.168.1.0/24",
+        "uz": "Eth0 orqali diapazonni skan qilish",
+        "ru": "Сканировать диапазон через eth0",
+        "en": "Scan a range via eth0"
+      }
+    ]
+  },
+  {
+    "id": "enum4linux",
+    "name": "enum4linux",
+    "syntax": "enum4linux [options] <target>",
+    "category": "kali",
+    "tags": [
+      "smb",
+      "enum",
+      "windows"
+    ],
+    "desc": {
+      "uz": "SMB/Windows ma'lumotlarini yig‘ish (enum). Faqat ruxsat bilan.",
+      "ru": "Сбор информации SMB/Windows (enum). Только с разрешения.",
+      "en": "Enumerate SMB/Windows info. Authorized use only."
+    },
+    "options": [
+      {
+        "flag": "-a",
+        "uz": "Barcha oddiy tekshiruvlar",
+        "ru": "Все базовые проверки",
+        "en": "All simple checks"
+      },
+      {
+        "flag": "-U",
+        "uz": "Foydalanuvchilar",
+        "ru": "Пользователи",
+        "en": "Users"
+      },
+      {
+        "flag": "-S",
+        "uz": "Share lar",
+        "ru": "Общие ресурсы",
+        "en": "Shares"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "enum4linux -a 10.10.10.10",
+        "uz": "Nishon haqida SMB ma’lumotlarini yig‘ish",
+        "ru": "Собрать SMB-информацию о цели",
+        "en": "Collect SMB info about target"
+      },
+      {
+        "cmd": "enum4linux -U 10.10.10.10",
+        "uz": "Foydalanuvchilarni ro‘yxatlash",
+        "ru": "Перечислить пользователей",
+        "en": "Enumerate users"
+      }
+    ]
+  },
+  {
+    "id": "ffuf",
+    "name": "ffuf",
+    "syntax": "ffuf -u URL -w wordlist",
+    "category": "kali",
+    "tags": [
+      "web",
+      "fuzz",
+      "dir"
+    ],
+    "desc": {
+      "uz": "Web fuzzing: katalog/parametr/subdomenlarni tez bruteforce qilish (ruxsat bilan).",
+      "ru": "Веб-фаззинг: быстрый перебор каталогов/параметров/поддоменов (с разрешения).",
+      "en": "Web fuzzing: fast brute force of dirs/params/subdomains (authorized)."
+    },
+    "options": [
+      {
+        "flag": "-u",
+        "uz": "URL (FUZZ joyi)",
+        "ru": "URL (место FUZZ)",
+        "en": "URL (FUZZ placeholder)"
+      },
+      {
+        "flag": "-w",
+        "uz": "Wordlist",
+        "ru": "Словарь",
+        "en": "Wordlist"
+      },
+      {
+        "flag": "-mc",
+        "uz": "Mos status kodlar",
+        "ru": "Подходящие коды статуса",
+        "en": "Match status codes"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "ffuf -u http://target/FUZZ -w /usr/share/wordlists/dirb/common.txt",
+        "uz": "Yashirin kataloglarni topish",
+        "ru": "Найти скрытые каталоги",
+        "en": "Find hidden directories"
+      },
+      {
+        "cmd": "ffuf -u http://target/page.php?id=FUZZ -w ids.txt -mc 200",
+        "uz": "Parametr qiymatlarini fuzz qilish",
+        "ru": "Фаззинг значений параметра",
+        "en": "Fuzz parameter values"
+      }
+    ]
+  },
+  {
+    "id": "whatweb",
+    "name": "whatweb",
+    "syntax": "whatweb [options] <url>",
+    "category": "kali",
+    "tags": [
+      "web",
+      "recon",
+      "fingerprint"
+    ],
+    "desc": {
+      "uz": "Sayt texnologiyalarini aniqlash (CMS, server, framework).",
+      "ru": "Определение технологий сайта (CMS, сервер, фреймворк).",
+      "en": "Identify website technologies (CMS, server, framework)."
+    },
+    "options": [
+      {
+        "flag": "-v",
+        "uz": "Batafsil",
+        "ru": "Подробно",
+        "en": "Verbose"
+      },
+      {
+        "flag": "-a",
+        "uz": "Aggressivlik darajasi",
+        "ru": "Уровень агрессивности",
+        "en": "Aggression level"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "whatweb http://10.10.10.10",
+        "uz": "Sayt texnologiyalarini aniqlash",
+        "ru": "Определить технологии сайта",
+        "en": "Identify site technologies"
+      },
+      {
+        "cmd": "whatweb -v https://example.com",
+        "uz": "Batafsil texnologiya hisoboti",
+        "ru": "Подробный отчёт по технологиям",
+        "en": "Detailed technology report"
+      }
+    ]
+  },
+  {
+    "id": "wpscan",
+    "name": "wpscan",
+    "syntax": "wpscan --url <url> [options]",
+    "category": "kali",
+    "tags": [
+      "wordpress",
+      "web",
+      "vuln"
+    ],
+    "desc": {
+      "uz": "WordPress xavfsizlik skaneri (ruxsat bilan).",
+      "ru": "Сканер безопасности WordPress (с разрешения).",
+      "en": "WordPress security scanner (authorized use only)."
+    },
+    "options": [
+      {
+        "flag": "--url",
+        "uz": "Sayt manzili",
+        "ru": "Адрес сайта",
+        "en": "Target URL"
+      },
+      {
+        "flag": "--enumerate",
+        "uz": "Plugin/tema/user enum",
+        "ru": "Перечисление плагинов/тем/польз.",
+        "en": "Enumerate plugins/themes/users"
+      },
+      {
+        "flag": "--api-token",
+        "uz": "WPVulnDB token",
+        "ru": "Токен WPVulnDB",
+        "en": "WPVulnDB token"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "wpscan --url http://target --enumerate p",
+        "uz": "O‘rnatilgan pluginlarni aniqlash",
+        "ru": "Определить установленные плагины",
+        "en": "Enumerate installed plugins"
+      },
+      {
+        "cmd": "wpscan --url http://target --enumerate u",
+        "uz": "WordPress foydalanuvchilarini topish",
+        "ru": "Найти пользователей WordPress",
+        "en": "Find WordPress users"
+      }
+    ]
+  },
+  {
+    "id": "searchsploit",
+    "name": "searchsploit",
+    "syntax": "searchsploit [term]",
+    "category": "kali",
+    "tags": [
+      "exploit",
+      "vuln",
+      "db"
+    ],
+    "desc": {
+      "uz": "Exploit-DB dan lokal qidiruv (ma'lumotnoma/tekshiruv uchun).",
+      "ru": "Локальный поиск по Exploit-DB (для справки/проверок).",
+      "en": "Local search in Exploit-DB (for reference/testing)."
+    },
+    "options": [
+      {
+        "flag": "-m",
+        "uz": "Exploitni joriy papkaga nusxalash",
+        "ru": "Скопировать эксплойт в текущую папку",
+        "en": "Mirror exploit to current dir"
+      },
+      {
+        "flag": "-x",
+        "uz": "Faylni ko‘rish",
+        "ru": "Просмотреть файл",
+        "en": "Examine a file"
+      },
+      {
+        "flag": "-u",
+        "uz": "Bazani yangilash",
+        "ru": "Обновить базу",
+        "en": "Update database"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "searchsploit apache 2.4",
+        "uz": "Apache 2.4 bo‘yicha exploit qidirish",
+        "ru": "Искать эксплойты для Apache 2.4",
+        "en": "Search exploits for Apache 2.4"
+      },
+      {
+        "cmd": "searchsploit -m linux/local/40839.c",
+        "uz": "Topilgan exploitni nusxalash",
+        "ru": "Скопировать найденный эксплойт",
+        "en": "Copy a found exploit"
+      }
+    ]
+  },
+  {
+    "id": "exiftool",
+    "name": "exiftool",
+    "syntax": "exiftool [options] file",
+    "category": "kali",
+    "tags": [
+      "metadata",
+      "forensics",
+      "osint"
+    ],
+    "desc": {
+      "uz": "Fayl metadatasini (EXIF) ko‘rish/tahrirlash (rasm, PDF va h.k.).",
+      "ru": "Просмотр/редактирование метаданных файлов (EXIF).",
+      "en": "Read/write file metadata (EXIF)."
+    },
+    "options": [
+      {
+        "flag": "-all",
+        "uz": "Barcha metadatani ko‘rsatish",
+        "ru": "Показать все метаданные",
+        "en": "Show all metadata"
+      },
+      {
+        "flag": "-gps*",
+        "uz": "GPS maydonlari",
+        "ru": "GPS-поля",
+        "en": "GPS fields"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "exiftool photo.jpg",
+        "uz": "Rasm metadatasini ko‘rish",
+        "ru": "Посмотреть метаданные фото",
+        "en": "View photo metadata"
+      },
+      {
+        "cmd": "exiftool -gps* photo.jpg",
+        "uz": "Rasmdagi GPS ma’lumotini tekshirish",
+        "ru": "Проверить GPS-данные фото",
+        "en": "Check GPS data in a photo"
+      }
+    ]
+  },
+  {
+    "id": "binwalk",
+    "name": "binwalk",
+    "syntax": "binwalk [options] file",
+    "category": "kali",
+    "tags": [
+      "forensics",
+      "firmware",
+      "reverse"
+    ],
+    "desc": {
+      "uz": "Binar/firmaware ichidagi fayllarni aniqlash va ajratib olish.",
+      "ru": "Анализ бинарных файлов/прошивок и извлечение вложений.",
+      "en": "Analyze binaries/firmware and extract embedded files."
+    },
+    "options": [
+      {
+        "flag": "-e",
+        "uz": "Topilganlarni ajratib olish",
+        "ru": "Извлечь найденное",
+        "en": "Extract found content"
+      },
+      {
+        "flag": "--dd",
+        "uz": "Aniq turdagi fayllarni ajratish",
+        "ru": "Извлечь файлы заданного типа",
+        "en": "Extract specific signatures"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "binwalk firmware.bin",
+        "uz": "Firmware tarkibini tahlil qilish",
+        "ru": "Проанализировать содержимое прошивки",
+        "en": "Analyze firmware contents"
+      },
+      {
+        "cmd": "binwalk -e firmware.bin",
+        "uz": "Ichidagi fayllarni ajratib olish",
+        "ru": "Извлечь вложенные файлы",
+        "en": "Extract embedded files"
+      }
+    ]
+  },
+  {
+    "id": "steghide",
+    "name": "steghide",
+    "syntax": "steghide <embed|extract> [options]",
+    "category": "kali",
+    "tags": [
+      "stego",
+      "forensics"
+    ],
+    "desc": {
+      "uz": "Rasm/audio faylga ma’lumot yashirish yoki undan chiqarish (steganografiya).",
+      "ru": "Скрытие/извлечение данных в изображениях/аудио (стеганография).",
+      "en": "Hide/extract data in images/audio (steganography)."
+    },
+    "options": [
+      {
+        "flag": "embed",
+        "uz": "Ma’lumot yashirish",
+        "ru": "Спрятать данные",
+        "en": "Embed data"
+      },
+      {
+        "flag": "extract",
+        "uz": "Ma’lumotni chiqarish",
+        "ru": "Извлечь данные",
+        "en": "Extract data"
+      },
+      {
+        "flag": "-sf",
+        "uz": "Qoplama fayl",
+        "ru": "Файл-контейнер",
+        "en": "Cover file"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "steghide extract -sf image.jpg",
+        "uz": "Rasmdan yashirin faylni chiqarish",
+        "ru": "Извлечь скрытый файл из изображения",
+        "en": "Extract hidden data from image"
+      },
+      {
+        "cmd": "steghide info image.jpg",
+        "uz": "Faylda yashirin ma’lumot bormi tekshirish",
+        "ru": "Проверить наличие скрытых данных",
+        "en": "Check if file contains embedded data"
+      }
+    ]
+  },
+  {
+    "id": "wireshark",
+    "name": "wireshark",
+    "syntax": "wireshark [options]",
+    "category": "kali",
+    "tags": [
+      "traffic",
+      "pcap",
+      "gui"
+    ],
+    "desc": {
+      "uz": "Tarmoq paketlarini grafik interfeysda tahlil qilish vositasi.",
+      "ru": "Графический анализатор сетевых пакетов.",
+      "en": "GUI network packet analyzer."
+    },
+    "options": [
+      {
+        "flag": "-i",
+        "uz": "Interfeys",
+        "ru": "Интерфейс",
+        "en": "Interface"
+      },
+      {
+        "flag": "-k",
+        "uz": "Darhol capture boshlash",
+        "ru": "Сразу начать захват",
+        "en": "Start capture immediately"
+      },
+      {
+        "flag": "-r",
+        "uz": "Pcap faylni ochish",
+        "ru": "Открыть pcap-файл",
+        "en": "Read pcap file"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo wireshark -i eth0 -k",
+        "uz": "eth0 dan paketlarni ushlash",
+        "ru": "Захват пакетов с eth0",
+        "en": "Capture packets on eth0"
+      },
+      {
+        "cmd": "wireshark -r capture.pcap",
+        "uz": "Saqlangan pcap ni tahlil qilish",
+        "ru": "Анализ сохранённого pcap",
+        "en": "Analyze a saved pcap"
+      }
+    ]
+  },
+  {
+    "id": "responder",
+    "name": "responder",
+    "syntax": "responder -I <iface> [options]",
+    "category": "kali",
+    "tags": [
+      "lan",
+      "mitm",
+      "lab"
+    ],
+    "desc": {
+      "uz": "Lokal tarmoqda LLMNR/NBT-NS so‘rovlariga javob beruvchi test vositasi. Faqat o‘z lab/ruxsat bilan.",
+      "ru": "Инструмент для тестов LLMNR/NBT-NS в локальной сети. Только в своей лабе/с разрешения.",
+      "en": "Tool for LLMNR/NBT-NS testing in local networks. Only in your lab/with permission."
+    },
+    "options": [
+      {
+        "flag": "-I",
+        "uz": "Interfeys",
+        "ru": "Интерфейс",
+        "en": "Interface"
+      },
+      {
+        "flag": "-wd",
+        "uz": "WPAD/DHCP testlari",
+        "ru": "Тесты WPAD/DHCP",
+        "en": "WPAD/DHCP tests"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo responder -I eth0 -wd",
+        "uz": "Lab tarmog‘ida responderni ishga tushirish",
+        "ru": "Запустить Responder в лаб. сети",
+        "en": "Run Responder in a lab network"
+      },
+      {
+        "cmd": "sudo responder -I eth0 -A",
+        "uz": "Faqat analiz rejimi (passiv)",
+        "ru": "Только режим анализа (пассивный)",
+        "en": "Analyze mode only (passive)"
+      }
+    ]
+  },
+  {
+    "id": "macchanger",
+    "name": "macchanger",
+    "syntax": "macchanger [options] interface",
+    "category": "kali",
+    "tags": [
+      "network",
+      "mac",
+      "privacy"
+    ],
+    "desc": {
+      "uz": "Tarmoq interfeysi MAC manzilini ko‘rish/o‘zgartirish (lab/test).",
+      "ru": "Просмотр/смена MAC-адреса сетевого интерфейса (лаб/тест).",
+      "en": "View/change network interface MAC address (lab/test)."
+    },
+    "options": [
+      {
+        "flag": "-s",
+        "uz": "Joriy MAC ni ko‘rsatish",
+        "ru": "Показать текущий MAC",
+        "en": "Show current MAC"
+      },
+      {
+        "flag": "-r",
+        "uz": "Tasodifiy MAC",
+        "ru": "Случайный MAC",
+        "en": "Random MAC"
+      },
+      {
+        "flag": "-p",
+        "uz": "Asl MAC ga qaytarish",
+        "ru": "Вернуть исходный MAC",
+        "en": "Restore original MAC"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo macchanger -s eth0",
+        "uz": "Joriy MAC manzilni ko‘rish",
+        "ru": "Посмотреть текущий MAC",
+        "en": "Show current MAC address"
+      },
+      {
+        "cmd": "sudo macchanger -r eth0",
+        "uz": "Tasodifiy MAC berish (lab)",
+        "ru": "Назначить случайный MAC (лаб.)",
+        "en": "Assign a random MAC (lab)"
+      }
+    ]
+  },
+  {
+    "id": "theharvester",
+    "name": "theHarvester",
+    "syntax": "theHarvester -d domain -b source",
+    "category": "kali",
+    "tags": [
+      "osint",
+      "recon",
+      "domain"
+    ],
+    "desc": {
+      "uz": "OSINT: domen bo‘yicha ochiq manbalardan email/subdomen/host yig‘ish.",
+      "ru": "OSINT: сбор email/поддоменов/хостов по домену из открытых источников.",
+      "en": "OSINT: gather emails/subdomains/hosts for a domain from public sources."
+    },
+    "options": [
+      {
+        "flag": "-d",
+        "uz": "Domen",
+        "ru": "Домен",
+        "en": "Domain"
+      },
+      {
+        "flag": "-b",
+        "uz": "Manba (bing,crtsh...)",
+        "ru": "Источник (bing,crtsh...)",
+        "en": "Source (bing,crtsh...)"
+      },
+      {
+        "flag": "-l",
+        "uz": "Limit",
+        "ru": "Лимит",
+        "en": "Limit"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "theHarvester -d example.com -b crtsh",
+        "uz": "CRT loglardan subdomenlarni yig‘ish",
+        "ru": "Собрать поддомены из CRT логов",
+        "en": "Collect subdomains from CRT logs"
+      },
+      {
+        "cmd": "theHarvester -d example.com -b bing -l 100",
+        "uz": "Bing orqali ochiq ma’lumot yig‘ish",
+        "ru": "Собрать открытые данные через Bing",
+        "en": "Gather public data via Bing"
+      }
+    ]
+  },
+  {
+    "id": "recon-ng",
+    "name": "recon-ng",
+    "syntax": "recon-ng",
+    "category": "kali",
+    "tags": [
+      "osint",
+      "framework"
+    ],
+    "desc": {
+      "uz": "OSINT uchun modulli recon freymvork (workspace/modullar bilan).",
+      "ru": "Модульный фреймворк для OSINT-разведки (workspace/модули).",
+      "en": "Modular OSINT recon framework (workspaces/modules)."
+    },
+    "options": [
+      {
+        "flag": "workspaces",
+        "uz": "Workspace boshqarish",
+        "ru": "Управление workspace",
+        "en": "Manage workspaces"
+      },
+      {
+        "flag": "modules search",
+        "uz": "Modul qidirish",
+        "ru": "Поиск модулей",
+        "en": "Search modules"
+      },
+      {
+        "flag": "db insert",
+        "uz": "Ma’lumot qo‘shish",
+        "ru": "Добавить данные",
+        "en": "Insert data"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "recon-ng",
+        "uz": "Recon-ng konsolini ochish",
+        "ru": "Открыть консоль recon-ng",
+        "en": "Open recon-ng console"
+      },
+      {
+        "cmd": "recon-ng -w company",
+        "uz": "\"company\" workspace bilan ochish",
+        "ru": "Открыть с workspace company",
+        "en": "Open with workspace company"
+      }
+    ]
+  },
+  {
+    "id": "airmon-ng",
+    "name": "airmon-ng",
+    "syntax": "airmon-ng <start|stop> <interface>",
+    "category": "kali",
+    "tags": [
+      "wifi",
+      "wireless",
+      "monitor"
+    ],
+    "desc": {
+      "uz": "Wi-Fi adapterini monitor rejimiga o‘tkazish (aircrack-ng to‘plami). O‘z lab.",
+      "ru": "Перевод Wi-Fi адаптера в режим монитора (набор aircrack-ng). Своя лаб.",
+      "en": "Put Wi-Fi adapter into monitor mode (aircrack-ng suite). Own lab only."
+    },
+    "options": [
+      {
+        "flag": "start",
+        "uz": "Monitor rejimni yoqish",
+        "ru": "Включить режим монитора",
+        "en": "Start monitor mode"
+      },
+      {
+        "flag": "stop",
+        "uz": "Monitor rejimni o‘chirish",
+        "ru": "Выключить режим монитора",
+        "en": "Stop monitor mode"
+      },
+      {
+        "flag": "check",
+        "uz": "Xalaqit beruvchi jarayonlarni tekshirish",
+        "ru": "Проверить мешающие процессы",
+        "en": "Check conflicting processes"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo airmon-ng check kill",
+        "uz": "Xalaqit beruvchi jarayonlarni to‘xtatish",
+        "ru": "Остановить мешающие процессы",
+        "en": "Kill conflicting processes"
+      },
+      {
+        "cmd": "sudo airmon-ng start wlan0",
+        "uz": "wlan0 ni monitor rejimga o‘tkazish",
+        "ru": "Перевести wlan0 в режим монитора",
+        "en": "Start monitor mode on wlan0"
+      }
+    ]
+  },
+  {
+    "id": "dirb",
+    "name": "dirb",
+    "syntax": "dirb <url> [wordlist]",
+    "category": "kali",
+    "tags": [
+      "web",
+      "dir",
+      "bruteforce"
+    ],
+    "desc": {
+      "uz": "Web serverdagi yashirin katalog/fayllarni wordlist bilan topish. Ruxsat bilan.",
+      "ru": "Поиск скрытых каталогов/файлов на веб-сервере по словарю. С разрешения.",
+      "en": "Find hidden web directories/files using a wordlist. Authorized only."
+    },
+    "options": [
+      {
+        "flag": "-o",
+        "uz": "Natijani faylga yozish",
+        "ru": "Сохранить результат в файл",
+        "en": "Output to file"
+      },
+      {
+        "flag": "-X",
+        "uz": "Kengaytma qo‘shish (masalan .php)",
+        "ru": "Добавить расширения (напр. .php)",
+        "en": "Append extensions (e.g. .php)"
+      },
+      {
+        "flag": "-a",
+        "uz": "User-Agent",
+        "ru": "User-Agent",
+        "en": "User-Agent"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "dirb http://10.10.10.10",
+        "uz": "Standart wordlist bilan kataloglarni qidirish",
+        "ru": "Искать каталоги по стандартному словарю",
+        "en": "Scan directories with default wordlist"
+      },
+      {
+        "cmd": "dirb http://10.10.10.10 /usr/share/wordlists/dirb/common.txt -o dirs.txt",
+        "uz": "Natijani faylga saqlash",
+        "ru": "Сохранить результат в файл",
+        "en": "Save results to file"
+      }
+    ]
+  },
+  {
+    "id": "cewl",
+    "name": "cewl",
+    "syntax": "cewl [options] <url>",
+    "category": "kali",
+    "tags": [
+      "wordlist",
+      "osint",
+      "web"
+    ],
+    "desc": {
+      "uz": "Saytdan so‘zlar yig‘ib maxsus wordlist yaratish (parol auditi/lab).",
+      "ru": "Создание словаря из слов на сайте (аудит паролей/лаб.).",
+      "en": "Generate custom wordlist by crawling a site (password audit/lab)."
+    },
+    "options": [
+      {
+        "flag": "-d",
+        "uz": "Chuqurlik",
+        "ru": "Глубина",
+        "en": "Depth"
+      },
+      {
+        "flag": "-m",
+        "uz": "Minimal so‘z uzunligi",
+        "ru": "Минимальная длина слова",
+        "en": "Minimum word length"
+      },
+      {
+        "flag": "-w",
+        "uz": "Chiqarish fayli",
+        "ru": "Файл вывода",
+        "en": "Write to file"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "cewl -d 2 -m 5 -w words.txt http://target",
+        "uz": "Saytdan 5+ harfli so‘zlarni yig‘ib wordlist qilish",
+        "ru": "Собрать слова от 5 букв в словарь",
+        "en": "Collect 5+ char words into a wordlist"
+      },
+      {
+        "cmd": "cewl --with-numbers http://target",
+        "uz": "Raqamli so‘zlarni ham qo‘shish",
+        "ru": "Включить слова с числами",
+        "en": "Include words with numbers"
+      }
+    ]
+  },
+  {
+    "id": "bettercap",
+    "name": "bettercap",
+    "syntax": "bettercap [options]",
+    "category": "kali",
+    "tags": [
+      "network",
+      "mitm",
+      "wifi"
+    ],
+    "desc": {
+      "uz": "Tarmoqni tahlil qilish va test qilish freymvorki (Wi-Fi/Ethernet/BLE). Faqat lab/ruxsat bilan.",
+      "ru": "Фреймворк для анализа и тестирования сетей (Wi-Fi/Ethernet/BLE). Только лаб/разрешение.",
+      "en": "Network analysis/testing framework (Wi-Fi/Ethernet/BLE). Lab/authorized only."
+    },
+    "options": [
+      {
+        "flag": "-iface",
+        "uz": "Interfeys",
+        "ru": "Интерфейс",
+        "en": "Interface"
+      },
+      {
+        "flag": "-eval",
+        "uz": "Buyruqlarni ishga tushirish",
+        "ru": "Выполнить команды",
+        "en": "Run commands"
+      },
+      {
+        "flag": "-caplet",
+        "uz": "Caplet skript",
+        "ru": "Скрипт caplet",
+        "en": "Caplet script"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sudo bettercap -iface eth0",
+        "uz": "eth0 interfeysida interaktiv sessiya",
+        "ru": "Интерактивная сессия на eth0",
+        "en": "Interactive session on eth0"
+      },
+      {
+        "cmd": "sudo bettercap -iface wlan0",
+        "uz": "Wi-Fi interfeys bilan ishga tushirish",
+        "ru": "Запуск с Wi-Fi интерфейсом",
+        "en": "Start with Wi-Fi interface"
+      }
+    ]
+  },
+  {
+    "id": "smbclient",
+    "name": "smbclient",
+    "syntax": "smbclient [options] //host/share",
+    "category": "kali",
+    "tags": [
+      "smb",
+      "windows",
+      "share"
+    ],
+    "desc": {
+      "uz": "SMB/CIFS ulashmalariga ulanish va fayllar bilan ishlash (FTP ga o‘xshash).",
+      "ru": "Подключение к SMB/CIFS-ресурсам и работа с файлами (как FTP).",
+      "en": "Connect to SMB/CIFS shares and work with files (FTP-like)."
+    },
+    "options": [
+      {
+        "flag": "-L",
+        "uz": "Share lar ro‘yxati",
+        "ru": "Список ресурсов",
+        "en": "List shares"
+      },
+      {
+        "flag": "-U",
+        "uz": "Foydalanuvchi",
+        "ru": "Пользователь",
+        "en": "User"
+      },
+      {
+        "flag": "-N",
+        "uz": "Parolsiz (anonim) urinish",
+        "ru": "Без пароля (анонимно)",
+        "en": "No password (anonymous)"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "smbclient -L //10.10.10.10 -N",
+        "uz": "Anonim share ro‘yxatini ko‘rish",
+        "ru": "Посмотреть список ресурсов анонимно",
+        "en": "List shares anonymously"
+      },
+      {
+        "cmd": "smbclient //10.10.10.10/share -U user",
+        "uz": "SMB share ga ulanish",
+        "ru": "Подключиться к SMB-ресурсу",
+        "en": "Connect to an SMB share"
+      }
+    ]
+  },
+  {
+    "id": "smbmap",
+    "name": "smbmap",
+    "syntax": "smbmap -H <host> [options]",
+    "category": "kali",
+    "tags": [
+      "smb",
+      "enum",
+      "shares"
+    ],
+    "desc": {
+      "uz": "SMB share lar va ruxsatlarni tez tekshirish/enumeratsiya qilish.",
+      "ru": "Быстрая проверка/перечисление SMB-ресурсов и прав.",
+      "en": "Quickly enumerate SMB shares and permissions."
+    },
+    "options": [
+      {
+        "flag": "-H",
+        "uz": "Host",
+        "ru": "Хост",
+        "en": "Host"
+      },
+      {
+        "flag": "-u",
+        "uz": "Foydalanuvchi",
+        "ru": "Пользователь",
+        "en": "Username"
+      },
+      {
+        "flag": "-p",
+        "uz": "Parol",
+        "ru": "Пароль",
+        "en": "Password"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "smbmap -H 10.10.10.10",
+        "uz": "Anonim holda share va ruxsatlarni ko‘rish",
+        "ru": "Посмотреть ресурсы и права анонимно",
+        "en": "List shares and permissions anonymously"
+      },
+      {
+        "cmd": "smbmap -H 10.10.10.10 -u guest -p \"\"",
+        "uz": "Guest bilan tekshirish",
+        "ru": "Проверка под guest",
+        "en": "Check as guest"
+      }
+    ]
+  },
+  {
+    "id": "proxychains",
+    "name": "proxychains",
+    "syntax": "proxychains <command>",
+    "category": "kali",
+    "tags": [
+      "proxy",
+      "network",
+      "pivot"
+    ],
+    "desc": {
+      "uz": "Buyruq trafikini proxy/SOCKS zanjiri orqali yuborish.",
+      "ru": "Запуск команды через цепочку прокси/SOCKS.",
+      "en": "Run a command through proxy/SOCKS chain."
+    },
+    "options": [
+      {
+        "flag": "-q",
+        "uz": "Kamroq chiqish",
+        "ru": "Меньше вывода",
+        "en": "Quiet mode"
+      },
+      {
+        "flag": "-f",
+        "uz": "Config fayl",
+        "ru": "Файл конфигурации",
+        "en": "Config file"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "proxychains nmap -sT -Pn 10.10.10.10",
+        "uz": "Nmap ni proxy orqali ishga tushirish",
+        "ru": "Запустить nmap через прокси",
+        "en": "Run nmap through proxy"
+      },
+      {
+        "cmd": "proxychains firefox",
+        "uz": "Brauzerni proxy orqali ochish",
+        "ru": "Открыть браузер через прокси",
+        "en": "Open browser through proxy"
+      }
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "crunch",
+    "syntax": "crunch <min> <max> [charset] [options]",
+    "category": "kali",
+    "tags": [
+      "wordlist",
+      "password",
+      "generate"
+    ],
+    "desc": {
+      "uz": "Berilgan qoidalar bo‘yicha wordlist (parol ro‘yxati) generatsiya qilish (lab/audit).",
+      "ru": "Генерация словарей по заданным правилам (лаб/аудит).",
+      "en": "Generate wordlists by rules (lab/audit)."
+    },
+    "options": [
+      {
+        "flag": "-o",
+        "uz": "Faylga yozish",
+        "ru": "Записать в файл",
+        "en": "Output file"
+      },
+      {
+        "flag": "-t",
+        "uz": "Andoza (@,%,^)",
+        "ru": "Шаблон (@,%,^)",
+        "en": "Pattern (@,%,^)"
+      },
+      {
+        "flag": "-b",
+        "uz": "Fayl hajmini cheklash",
+        "ru": "Ограничить размер файла",
+        "en": "Limit file size"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "crunch 4 6 0123456789 -o pins.txt",
+        "uz": "4-6 xonali PIN ro‘yxatini yaratish",
+        "ru": "Создать список PIN из 4-6 цифр",
+        "en": "Generate 4-6 digit PIN list"
+      },
+      {
+        "cmd": "crunch 8 8 -t pass%%%% -o list.txt",
+        "uz": "Andoza bo‘yicha wordlist yaratish",
+        "ru": "Создать словарь по шаблону",
+        "en": "Generate wordlist by pattern"
+      }
+    ]
+  },
+  {
+    "id": "hashid",
+    "name": "hashid",
+    "syntax": "hashid [options] <hash>",
+    "category": "kali",
+    "tags": [
+      "hash",
+      "crypto",
+      "identify"
+    ],
+    "desc": {
+      "uz": "Hash turini aniqlash (MD5, SHA1, bcrypt va h.k.).",
+      "ru": "Определение типа хэша (MD5, SHA1, bcrypt и т.д.).",
+      "en": "Identify hash type (MD5, SHA1, bcrypt, etc.)."
+    },
+    "options": [
+      {
+        "flag": "-m",
+        "uz": "Hashcat rejim raqamini ko‘rsatish",
+        "ru": "Показать номер режима hashcat",
+        "en": "Show hashcat mode number"
+      },
+      {
+        "flag": "-j",
+        "uz": "John formatini ko‘rsatish",
+        "ru": "Показать формат John",
+        "en": "Show John format"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "hashid 5f4dcc3b5aa765d61d8327deb882cf99",
+        "uz": "Hash turini aniqlash",
+        "ru": "Определить тип хэша",
+        "en": "Identify hash type"
+      },
+      {
+        "cmd": "hashid -m '$2a$10$...'",
+        "uz": "Hashcat mode bilan aniqlash",
+        "ru": "Определить с режимом hashcat",
+        "en": "Identify with hashcat mode"
+      }
+    ]
+  },
+  {
+    "id": "python3",
+    "name": "python3",
+    "syntax": "python3 [options] [script.py]",
+    "category": "tools",
+    "tags": [
+      "python",
+      "script",
+      "server"
+    ],
+    "desc": {
+      "uz": "Python 3 interpretatori: skript ishga tushirish, tez hisoblash, mini server.",
+      "ru": "Интерпретатор Python 3: запуск скриптов, быстрые вычисления, мини-сервер.",
+      "en": "Python 3 interpreter: run scripts, quick tasks, mini server."
+    },
+    "options": [
+      {
+        "flag": "-m",
+        "uz": "Modulni ishga tushirish",
+        "ru": "Запустить модуль",
+        "en": "Run a module"
+      },
+      {
+        "flag": "-c",
+        "uz": "Kod satrini bajarish",
+        "ru": "Выполнить строку кода",
+        "en": "Execute code string"
+      },
+      {
+        "flag": "-V",
+        "uz": "Versiya",
+        "ru": "Версия",
+        "en": "Version"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "python3 -m http.server 8000",
+        "uz": "Joriy papkani HTTP server qilib ulashish",
+        "ru": "Раздать текущую папку как HTTP-сервер",
+        "en": "Serve current folder as HTTP server"
+      },
+      {
+        "cmd": "python3 -c \"print(2**16)\"",
+        "uz": "Tez hisoblash",
+        "ru": "Быстрое вычисление",
+        "en": "Quick calculation"
+      }
+    ]
+  },
+  {
+    "id": "git",
+    "name": "git",
+    "syntax": "git <command> [options]",
+    "category": "git",
+    "tags": [
+      "vcs",
+      "version",
+      "repo"
+    ],
+    "desc": {
+      "uz": "Versiya nazorati tizimi: kod tarixini saqlash, branch va hamkorlik.",
+      "ru": "Система контроля версий: история кода, ветки и совместная работа.",
+      "en": "Version control system: code history, branches, collaboration."
+    },
+    "options": [
+      {
+        "flag": "status",
+        "uz": "Holatni ko‘rish",
+        "ru": "Показать состояние",
+        "en": "Show status"
+      },
+      {
+        "flag": "log",
+        "uz": "Commit tarixini ko‘rish",
+        "ru": "Показать историю коммитов",
+        "en": "Show commit history"
+      },
+      {
+        "flag": "diff",
+        "uz": "O‘zgarishlarni ko‘rish",
+        "ru": "Показать изменения",
+        "en": "Show changes"
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "git status",
+        "uz": "O‘zgarishlar holatini ko‘rish",
+        "ru": "Посмотреть состояние изменений",
+        "en": "See working tree status"
+      },
+      {
+        "cmd": "git log --oneline -5",
+        "uz": "Oxirgi 5 commitni qisqa ko‘rish",
+        "ru": "Кратко показать последние 5 коммитов",
+        "en": "Show last 5 commits briefly"
       }
     ]
   }
