@@ -212,3 +212,48 @@
   .tw-code code, .tw-mistake__code { color: #000; }
   a { color: #000; text-decoration: underline; }
 }
+
+/* Qidiruv va filtr */
+.tw-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.tw-filter__box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  transition: border-color .16s, box-shadow .16s;
+}
+.tw-filter__box:focus-within { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,59,44,.12); }
+.tw-filter__box svg { width: 17px; height: 17px; color: var(--red); flex: none; }
+.tw-filter__box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+.tw-filter__box input::placeholder { color: var(--dim); }
+.tw-filter__count { color: var(--dim); font: 11px var(--mono); }
+.tw-hidden { display: none !important; }
+.tw-no-results {
+  grid-column: 1 / -1;
+  padding: 28px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--dim);
+  text-align: center;
+}

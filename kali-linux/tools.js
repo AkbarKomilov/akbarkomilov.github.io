@@ -27,6 +27,7 @@
       markDone: 'Bajarildi deb belgilash', done: 'Bajarildi!', streak: 'Ketma-ket haftalar',
       nextIn: 'Keyingi challengegacha', days: 'kun', hours: 'soat', minutes: 'daqiqa',
       challengeEmpty: 'Hozircha challenge topilmadi. labs.js yuklanganini tekshiring.',
+      searchPh: 'Vosita, xato yoki buyruq qidirish…', searchCount: 'ta natija', searchEmpty: 'Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.',
       footerText: "O'zbek linuxchilari uchun qilingan ♥"
     },
     ru: {
@@ -51,6 +52,7 @@
       markDone: 'Отметить выполненным', done: 'Выполнено!', streak: 'Недель подряд',
       nextIn: 'До следующего challenge', days: 'дн.', hours: 'ч.', minutes: 'мин.',
       challengeEmpty: 'Challenge не найден. Проверьте, что labs.js загружен.',
+      searchPh: 'Поиск инструмента, ошибки или команды…', searchCount: 'результатов', searchEmpty: 'Ничего не найдено. Попробуйте другой запрос.',
       footerText: 'Сделано для узбекских линуксоидов ♥'
     },
     en: {
@@ -75,6 +77,7 @@
       markDone: 'Mark as done', done: 'Done!', streak: 'Week streak',
       nextIn: 'Next challenge in', days: 'days', hours: 'hours', minutes: 'min',
       challengeEmpty: 'No challenge found. Check that labs.js is loaded.',
+      searchPh: 'Search a tool, mistake or command…', searchCount: 'results', searchEmpty: 'Nothing found. Try another query.',
       footerText: 'Made for Uzbek Linux users ♥'
     }
   };
@@ -225,6 +228,10 @@
       var key = node.getAttribute('data-tw-title');
       if (key) { node.setAttribute('title', tw(key)); node.setAttribute('aria-label', tw(key)); }
     });
+    document.querySelectorAll('[data-tw-ph]').forEach(function (node) {
+      var key = node.getAttribute('data-tw-ph');
+      if (key) node.setAttribute('placeholder', tw(key));
+    });
     document.documentElement.lang = getLang();
   }
 
@@ -266,13 +273,33 @@
 
   /* ---------- tools ---------- */
   var openTool = null;
+  var query = '';
+  function matches(value) {
+    return String(value == null ? '' : value).toLowerCase().indexOf(query) !== -1;
+  }
+  function toolVisible(t) {
+    if (!query) return true;
+    var l = getLang();
+    return matches(t.id) || matches(t.cmd) || matches(t.example) ||
+      matches(loc(t.title, l)) || matches(loc(t.short, l)) || matches(loc(t.purpose, l)) || matches(loc(t.caution, l));
+  }
+  function mistakeVisible(m) {
+    if (!query) return true;
+    var l = getLang();
+    return matches(m.wrong) || matches(m.right) || matches(loc(m.why, l));
+  }
   function renderTools() {
     var grid = byId('twToolsGrid');
     if (!grid) return;
     var l = getLang();
+    var list = TOOLS.filter(toolVisible);
+    if (!list.length) {
+      grid.innerHTML = '<div class="tw-no-results">' + esc(tw('searchEmpty')) + '</div>';
+      return;
+    }
     var html = '';
-    for (var i = 0; i < TOOLS.length; i++) {
-      var t = TOOLS[i];
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
       var expanded = openTool === t.id;
       var panelId = 'twToolPanel-' + t.id;
       var btnId = 'twToolBtn-' + t.id;
@@ -318,9 +345,14 @@
     var grid = byId('twMistakesGrid');
     if (!grid) return;
     var l = getLang();
+    var list = MISTAKES.filter(mistakeVisible);
+    if (!list.length) {
+      grid.innerHTML = '<div class="tw-no-results">' + esc(tw('searchEmpty')) + '</div>';
+      return;
+    }
     var html = '';
-    for (var i = 0; i < MISTAKES.length; i++) {
-      var m = MISTAKES[i];
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
       html += '<article class="tw-mistake">' +
         '<div class="tw-mistake__row tw-mistake__row--bad">' +
           '<span class="tw-badge tw-badge--bad">❌ ' + esc(tw('wrong')) + '</span>' +
@@ -503,6 +535,7 @@
       if (panel) { panel.hidden = !on; }
     });
     if (focusTab) { var b = byId('twTab' + cap(name)); if (b) b.focus(); }
+    updateFilterCount();
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -526,11 +559,23 @@
   }
 
   /* ---------- init ---------- */
+  function updateFilterCount() {
+    var el = byId('twCount');
+    if (!el) return;
+    if (!query) { el.textContent = ''; return; }
+    var name = activeTab();
+    var n = 0;
+    if (name === 'tools') n = TOOLS.filter(toolVisible).length;
+    else if (name === 'mistakes') n = MISTAKES.filter(mistakeVisible).length;
+    el.textContent = name === 'challenge' ? '' : (n + ' ' + tw('searchCount'));
+  }
+
   function renderAll() {
     applyTexts();
     renderTools();
     renderMistakes();
     renderChallenge();
+    updateFilterCount();
   }
 
   function init() {
@@ -542,6 +587,14 @@
 
     var tools = byId('twToolsGrid');
     if (tools) tools.addEventListener('click', onToolsClick);
+
+    var search = byId('twSearch');
+    if (search) search.addEventListener('input', function () {
+      query = this.value.trim().toLowerCase();
+      renderTools();
+      renderMistakes();
+      updateFilterCount();
+    });
 
     var challenge = byId('twChallenge');
     if (challenge) challenge.addEventListener('click', onChallengeClick);

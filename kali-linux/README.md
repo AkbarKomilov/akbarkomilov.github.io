@@ -38,6 +38,7 @@ Kali rasmiy sayti uslubida yasalgan uch tilli (o'zbek / rus / ingliz) qo'llanma:
 | `goals.js` / `goals.css` | Kunlik maqsad, streak, scroll progress, offline indikatori |
 | `fun.js` / `fun.css` | Tasodifiy buyruq ruletkasi, mini o'yin, natijani PNG qilib ulashish |
 | `topcopy.js` / `topcopy.css` | Eng ko'p nusxalangan buyruqlar TOP-10 (anonim) |
+| `compare.js` / `compare.css` | Ikki buyruqni yonma-yon taqqoslash: sintaksis, parametrlar, misollar va xavf belgisi |
 
 ## Imkoniyatlar
 
@@ -57,6 +58,10 @@ Kali rasmiy sayti uslubida yasalgan uch tilli (o'zbek / rus / ingliz) qo'llanma:
 - Interaktiv mini-test: 5 savol, darhol natija, eng yaxshi natija (`kali_quiz_best`) va noto'g'ri buyruqni ochish
 - **Jonli Kali terminali**: `help`, `ls`, `cd`, `history`, `neofetch`, `nmap` va 81 ta buyruq bo'yicha ma'lumot; `↑/↓` tarix, `Tab` to'ldirish, `Ctrl+L` tozalash. Faqat simulyatsiya — haqiqiy tizim buyrug'i bajarilmaydi
 - **Tezkor qidiruv palitrasi**: `Ctrl+K` / `⌘K` yoki qidiruv maydonidagi `Ctrl K`, `↑↓` + `Enter` bilan buyruq ochish
+- **Oxirgi qidiruvlar**: qidiruv maydoni ostida oxirgi 6 ta so'rov chip sifatida turadi (`kali_search_history`), bir bosishda qayta ishlatiladi yoki tozalanadi
+- **Buyruqlarni taqqoslash**: `#compare` bo'limida ikkita buyruqni tanlab, almashtirish yoki tasodifiy juftlik bilan yonma-yon ko'rish
+- **Vositalar sahifasida qidiruv**: vosita, xato yoki buyruq bo'yicha filtr, natija soni va bo'sh holat
+- **Terminal sessiyasini yuklab olish**: `download` / `save` buyrug'i yoki asboblar panelidagi tugma bilan suhbatni `.txt` fayl qilib saqlash
 - **Saqlanganlar paneli**: headerdagi ☆ tugmasi, bir bosishda ochish/nusxalash/olib tashlash
 - `#cmd=ls` kabi **chuqur havolalar** — buyruq oynasini to'g'ridan-to'g'ri ochadi va `🔗` bilan nusxalanadi
 - Bir bosishda nusxalash, saqlanganlar (favorites)
@@ -140,6 +145,13 @@ Boshqa odamlarning ham tashriflari hisoblanishi uchun:
 Hisoblagich bepul `kvdb.io` xizmatida; akkaunt, karta yoki server kerak emas. Faqat **yig'indi sonlar** saqlanadi — IP manzil, ism yoki shaxsiy ma'lumot yozilmaydi. Bucket identifikatori ochiq bo'lgani uchun bu himoyalangan analitika emas; raqamni qasddan o'zgartirish mumkin. Sozlanmagan holatda panel «Faqat shu brauzer» rejimida ishlaydi.
 
 > Eslatma: bu statik sayt. Parol brauzer/hash orqali kirishni cheklaydi, lekin server tomonidagi autentifikatsiya emas. Kontentni doimiy o'zgartirish huquqi GitHub repository egasida. `crypto.subtle` ishlamagan http://LAN manzillarida ham SHA-256 hisoblash uchun ichki zaxira realizatsiya mavjud.
+
+## Yangiliklar (v41)
+
+- Buyruqlarni taqqoslash bo'limi (`index.html#compare`) va barcha sahifalar ro'yxatida yangi karta.
+- Oxirgi qidiruvlar chip'lari, vositalar sahifasida qidiruv/filtr, terminal suhbatini TXT qilib yuklab olish.
+- `tools.html` va ruscha tavsiflardagi tasodifiy CJK belgilar tuzatildi.
+- Kesh yangilandi: `kali-linux-v41`.
 
 ## Xavfsizlik eslatmasi
 

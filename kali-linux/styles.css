@@ -232,6 +232,22 @@ img, svg { max-width: 100%; }
 .browser-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 14px; }
 .browser-search input::placeholder { color: var(--dim); }
 .browser-search kbd { padding: 2px 7px; border: 1px solid var(--line); color: var(--dim); font: 11px var(--mono); }
+.search-history { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.search-history[hidden] { display: none; }
+.search-history__label { color: var(--dim); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-right: 2px; }
+.search-history__chip {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel-2); color: var(--muted); font: 11px var(--mono);
+  cursor: pointer; transition: .15s;
+}
+.search-history__chip:hover { color: #fff; border-color: var(--red); background: rgba(239,59,44,.1); }
+.search-history__chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-history__clear {
+  padding: 4px 8px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--dim); font: 10px var(--mono); cursor: pointer;
+}
+.search-history__clear:hover { color: var(--red-2); }
 .pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 22px; }
 .pill {
   padding: 7px 13px; background: var(--panel); border: 1px solid var(--line);

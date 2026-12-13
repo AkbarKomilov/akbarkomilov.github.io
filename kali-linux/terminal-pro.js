@@ -10,9 +10,9 @@
     var FS_ROOT = '/tmp/kali-demo';
     var MAX_HISTORY = 100;
     var I18N = {
-      uz: { fullscreen: "To'liq ekran", exitFullscreen: 'Chiqish', copy: 'Nusxalash', copied: 'Nusxalandi', copyFail: 'Nusxalanmadi', cmds: 'buyruq', session: 'Bu sessiyada', sim: 'SIMULYATSIYA', search: 'Tarix qidiruvi', searchPh: 'tarixdan qidirish...', noMatch: 'Mos buyruq topilmadi', danger: 'XAVF: Bu buyruq simulyatsiyada ham bajarilmaydi. Haqiqiy tizimga zarar yetkazishi mumkin!', manMissing: "Qo'llanma topilmadi", manOpen: "To'liq sahifani ochish" },
-      ru: { fullscreen: 'Полный экран', exitFullscreen: 'Выход', copy: 'Копировать', copied: 'Скопировано', copyFail: 'Не удалось', cmds: 'команд', session: 'В этой сессии', sim: 'СИМУЛЯЦИЯ', search: 'Поиск по истории', searchPh: 'поиск в истории...', noMatch: 'Совпадений нет', danger: 'ОПАСНО: Эта команда не выполняется даже в симуляции. Она может повредить реальную систему!', manMissing: 'Справка не найдена', manOpen: 'Открыть полную страницу' },
-      en: { fullscreen: 'Fullscreen', exitFullscreen: 'Exit', copy: 'Copy', copied: 'Copied', copyFail: 'Copy failed', cmds: 'commands', session: 'This session', sim: 'SIMULATION', search: 'History search', searchPh: 'search history...', noMatch: 'No matching command', danger: 'DANGER: This command is not executed even in simulation. It could damage a real system!', manMissing: 'Manual not found', manOpen: 'Open full page' }
+      uz: { fullscreen: "To'liq ekran", exitFullscreen: 'Chiqish', copy: 'Nusxalash', copied: 'Nusxalandi', copyFail: 'Nusxalanmadi', cmds: 'buyruq', session: 'Bu sessiyada', sim: 'SIMULYATSIYA', search: 'Tarix qidiruvi', searchPh: 'tarixdan qidirish...', noMatch: 'Mos buyruq topilmadi', danger: 'XAVF: Bu buyruq simulyatsiyada ham bajarilmaydi. Haqiqiy tizimga zarar yetkazishi mumkin!', manMissing: "Qo'llanma topilmadi", manOpen: "To'liq sahifani ochish", download: 'Yuklab olish', saved: 'Sessiya saqlandi' },
+      ru: { fullscreen: 'Полный экран', exitFullscreen: 'Выход', copy: 'Копировать', copied: 'Скопировано', copyFail: 'Не удалось', cmds: 'команд', session: 'В этой сессии', sim: 'СИМУЛЯЦИЯ', search: 'Поиск по истории', searchPh: 'поиск в истории...', noMatch: 'Совпадений нет', danger: 'ОПАСНО: Эта команда не выполняется даже в симуляции. Она может повредить реальную систему!', manMissing: 'Справка не найдена', manOpen: 'Открыть полную страницу', download: 'Скачать', saved: 'Сессия сохранена' },
+      en: { fullscreen: 'Fullscreen', exitFullscreen: 'Exit', copy: 'Copy', copied: 'Copied', copyFail: 'Copy failed', cmds: 'commands', session: 'This session', sim: 'SIMULATION', search: 'History search', searchPh: 'search history...', noMatch: 'No matching command', danger: 'DANGER: This command is not executed even in simulation. It could damage a real system!', manMissing: 'Manual not found', manOpen: 'Open full page', download: 'Download', saved: 'Session saved' }
     };
 
     function lang() {
@@ -153,7 +153,7 @@
         if (!v || seen[v]) return;
         seen[v] = true; names.push(v);
       }
-      ['help','?','clear','cls','history','echo','date','whoami','id','pwd','cd','ls','cat','uname','neofetch','nmap','hydra','sqlmap','gobuster','nikto','tcpdump','dig','curl','who','which','whois',
+      ['help','?','clear','cls','history','download','save','export','echo','date','whoami','id','pwd','cd','ls','cat','uname','neofetch','nmap','hydra','sqlmap','gobuster','nikto','tcpdump','dig','curl','who','which','whois',
        'grep','awk','sed','find','wc','head','tail','sort','uniq','cut','tr','tee','mkdir','touch','rm','cp','mv','chmod','chown','df','du','free','ps','top','kill','ping','ss','ip','ifconfig','nslookup','man','python3','git','tar','unzip','zip','service','crontab','uptime','env','export','alias']
         .forEach(add);
       commands().forEach(function (c) { if (c) add(c.name || c.id); });
@@ -211,6 +211,35 @@
       var id = c ? (c.id || c.name) : name;
       if (!id) return null;
       return 'index.html#cmd=' + encodeURIComponent(id);
+    }
+
+    function transcriptText() {
+      var body = termBody();
+      if (!body) return '';
+      var lines = body.querySelectorAll('.term-line');
+      var out = [];
+      for (var i = 0; i < lines.length; i++) out.push(lines[i].textContent || '');
+      return out.join('\n');
+    }
+    function downloadTranscript() {
+      var text = transcriptText();
+      var stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      var name = 'kali-terminal-' + stamp + '.txt';
+      try {
+        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        addText(tr('saved') + ': ' + name, 'ok');
+      } catch (e) {
+        addText('download: failed', 'error');
+      }
     }
 
     function printHelp() {
@@ -462,7 +491,7 @@
     }
 
     var HANDLED = {};
-    ['grep','awk','sed','find','wc','head','tail','sort','uniq','cut','tr','tee','mkdir','touch','rm','cp','mv','chmod','chown','df','du','free','ps','top','kill','ping','ss','ip','ifconfig','whois','nslookup','man','python3','git','tar','unzip','zip','service','crontab','uptime','env','export','alias','clear','help','?','history'].forEach(function (k) { HANDLED[k] = true; });
+    ['grep','awk','sed','find','wc','head','tail','sort','uniq','cut','tr','tee','mkdir','touch','rm','cp','mv','chmod','chown','df','du','free','ps','top','kill','ping','ss','ip','ifconfig','whois','nslookup','man','python3','git','tar','unzip','zip','service','crontab','uptime','env','export','alias','clear','help','?','history','download','save'].forEach(function (k) { HANDLED[k] = true; });
 
     function isHandled(raw) {
       var tks = tokenize(raw);
@@ -494,6 +523,7 @@
         if (body) body.innerHTML = '';
         return;
       }
+      if (base === 'download' || base === 'save') { downloadTranscript(); return; }
       if (base === 'help' || base === '?') { printHelp(); return; }
       if (base === 'history') {
         if (!pHistory.length) { addText('(empty history)', 'dim'); return; }
@@ -693,6 +723,13 @@
       copyBtn.textContent = '⧉ ' + tr('copy');
       bar.appendChild(copyBtn);
 
+      var dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'terminal-clear term-pro-dlbtn';
+      dlBtn.textContent = '⤓ ' + tr('download');
+      dlBtn.addEventListener('click', downloadTranscript);
+      bar.appendChild(dlBtn);
+
       function setFs(on) {
         if (!shell) return;
         if (on) { shell.classList.add('term-pro-fullscreen'); fsBtn.textContent = '⛶ ' + tr('exitFullscreen'); fsBtn.setAttribute('aria-pressed', 'true'); }
@@ -884,6 +921,7 @@
         updateCount();
         fsBtn.textContent = (shell && shell.classList.contains('term-pro-fullscreen') ? '⛶ ' + tr('exitFullscreen') : '⛶ ' + tr('fullscreen'));
         copyBtn.textContent = '⧉ ' + tr('copy');
+        if (dlBtn) dlBtn.textContent = '⤓ ' + tr('download');
         var simEl = document.querySelector('.term-pro-sim');
         if (simEl) simEl.innerHTML = '<span class="term-pro-sim__dot" aria-hidden="true"></span>' + esc(tr('sim'));
         if (searchOverlay && !searchOverlay.hidden) {

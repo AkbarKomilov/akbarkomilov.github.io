@@ -5448,7 +5448,7 @@ window.LINUX_COMMANDS = [
     ],
     "desc": {
       "uz": "Bir necha faylning mos qatorlarini yonma-yon birlashtiradi.",
-      "ru": "Объединяет соответствующие строки нескольких файлов в一列.",
+      "ru": "Объединяет соответствующие строки нескольких файлов в один столбец.",
       "en": "Merges corresponding lines of several files side by side."
     },
     "options": [

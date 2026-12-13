@@ -15,6 +15,8 @@
   var quiz = { questions: [], index: 0, score: 0, answered: false, picked: null, wrong: [] };
   var TERM_HIST_KEY = 'kali_term_history';
   var RECENT_KEY = 'kali_recent_cmds';
+  var SEARCH_KEY = 'kali_search_history';
+  var searchSaveTimer = null;
   function loadTermHistory() {
     try { var v = JSON.parse(localStorage.getItem(TERM_HIST_KEY) || '[]'); return Array.isArray(v) ? v.filter(function(x){ return typeof x === 'string' && x.trim(); }).slice(-80) : []; } catch (e) { return []; }
   }
@@ -48,6 +50,36 @@
   function getObject(key, fallback) {
     var v = store(key);
     return v && typeof v === 'object' && !Array.isArray(v) ? v : (fallback || {});
+  }
+
+  /* ---------- Oxirgi qidiruvlar ---------- */
+  function getSearchHistory() {
+    return getArray(SEARCH_KEY, []).filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 6);
+  }
+  function rememberSearch(value) {
+    var q = String(value || '').trim();
+    if (q.length < 2) return;
+    var list = getSearchHistory().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); });
+    list.unshift(q);
+    store(SEARCH_KEY, list.slice(0, 6));
+    renderSearchHistory();
+  }
+  function renderSearchHistory() {
+    var host = $('#searchHistory');
+    if (!host) return;
+    var list = getSearchHistory();
+    var input = $('#cmdSearch');
+    if (!list.length || (input && input.value.trim())) {
+      host.hidden = true;
+      host.innerHTML = '';
+      return;
+    }
+    host.hidden = false;
+    host.innerHTML = '<span class="search-history__label">' + esc(t('searchHistory')) + '</span>' +
+      list.map(function (q) {
+        return '<button type="button" class="search-history__chip" data-search-history="' + esc(q) + '"><span>' + esc(q) + '</span></button>';
+      }).join('') +
+      '<button type="button" class="search-history__clear" data-search-history-clear>' + esc(t('searchHistoryClear')) + '</button>';
   }
   function commands() {
     var v = store('kali_commands');
@@ -712,7 +744,7 @@
     }
     if (base === 'version' || base === 'about') {
       termText('Kali Linux Command Reference — web demo terminal', 'accent');
-      termText('Commands: ' + commands().length + ' | Lang: ' + lang().toUpperCase() + ' | Version: v38', 'ok');
+      termText('Commands: ' + commands().length + ' | Lang: ' + lang().toUpperCase() + ' | Version: v41', 'ok');
       return;
     }
     if (base === 'man') {
@@ -874,6 +906,7 @@
       { id:'__page_flash', name:t('navFlash'), desc:'Flashcards', href:'flashcards.html', icon:'FC' },
       { id:'__page_exam', name:t('navExam') || 'Exam', desc:'Exam mode', href:'exam.html', icon:'EX' },
       { id:'__page_tools', name:t('navTools'), desc:'Tools', href:'tools.html', icon:'TL' },
+      { id:'__page_compare', name:t('navCompare'), desc:t('cmpSub'), href:'#compare', icon:'⇄' },
       { id:'__page_mobile', name:t('navMobile'), desc:'NetHunter Pro', href:'#mobile', icon:'MB' }
     ];
   }
@@ -1029,7 +1062,7 @@
   }
 
   function renderAll() {
-    renderStats(); renderPopular(); renderTools(); renderPills(); renderList(); renderLearn();
+    renderStats(); renderPopular(); renderTools(); renderPills(); renderList(); renderLearn(); renderSearchHistory();
     var qc = $('#quizCategory');
     if (qc && window.CATEGORIES) {
       qc.innerHTML = '<option value="all">' + esc(t('quizAllCats') || 'Barchasi') + '</option>' + (window.CATEGORIES||[]).map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(local(c))+'</option>'; }).join('');
@@ -1183,6 +1216,18 @@
     search.addEventListener('input', function () {
       state.q = this.value.trim();
       renderList();
+      renderSearchHistory();
+      clearTimeout(searchSaveTimer);
+      if (state.q.length >= 2) {
+        searchSaveTimer = setTimeout(function () { rememberSearch(state.q); }, 900);
+      }
+    });
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && state.q.length >= 2) rememberSearch(state.q);
+    });
+    search.addEventListener('blur', function () {
+      clearTimeout(searchSaveTimer);
+      if (state.q.length >= 2) rememberSearch(state.q);
     });
 
     $('#catPills').addEventListener('click', function (e) {
@@ -1244,7 +1289,7 @@
         if (kind === 'commands') {
           state.q = ''; state.cat = 'all'; state.sort = 'default'; state.favOnly = false;
           $('#cmdSearch').value = ''; $('#cmdSort').value = 'default';
-          renderPills(); renderList();
+          renderPills(); renderList(); renderSearchHistory();
           $('#commands').scrollIntoView({ behavior: (window.KaliCommon && window.KaliCommon.reduceMotion()) ? 'auto' : 'smooth' });
         } else if (kind === 'tools') {
           $('#arsenal').scrollIntoView({ behavior: (window.KaliCommon && window.KaliCommon.reduceMotion()) ? 'auto' : 'smooth' });
@@ -1271,11 +1316,26 @@
     $('#clearFilters').addEventListener('click', function () {
       state.q = ''; state.cat = 'all'; state.sort = 'default'; state.favOnly = false;
       $('#cmdSearch').value = ''; $('#cmdSort').value = 'default';
-      renderPills(); renderList();
+      renderPills(); renderList(); renderSearchHistory();
       toast(t('clearFilters'));
     });
 
     document.addEventListener('click', function (e) {
+      var historyChip = e.target.closest('[data-search-history]');
+      if (historyChip) {
+        var historyQuery = historyChip.getAttribute('data-search-history') || '';
+        state.q = historyQuery;
+        if (search) search.value = historyQuery;
+        renderList(); renderSearchHistory();
+        rememberSearch(historyQuery);
+        return;
+      }
+      var historyClear = e.target.closest('[data-search-history-clear]');
+      if (historyClear) {
+        store(SEARCH_KEY, []);
+        renderSearchHistory();
+        return;
+      }
       var exCopy = e.target.closest('[data-example-copy]');
       if (exCopy) { copy(exCopy.getAttribute('data-example-copy')); return; }
 
