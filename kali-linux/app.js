@@ -439,7 +439,8 @@
     fb.className = 'quiz-feedback' + (quiz.answered ? (quiz.picked === q.correct ? ' ok' : ' bad') : '');
     if (quiz.answered) {
       var base = (quiz.picked === q.correct ? t('quizCorrect') : t('quizWrong') + ' — ' + q.correctName);
-      fb.innerHTML = esc(base) + '<span class="quiz-explain">' + esc(q.explain || '') + '</span>';
+      var explain = q.explain ? '<span class="quiz-explain"> — ' + esc(q.explain) + '</span>' : '';
+      fb.innerHTML = esc(base) + explain;
     } else {
       fb.textContent = '';
     }
@@ -655,7 +656,7 @@
     // file-ish safe demos
     if (base === 'mkdir' || base === 'touch' || base === 'cp' || base === 'mv') { termText(t('termDemo') || 'demo mode', 'dim'); termText(base + ': simulated (real files are not changed)', 'ok'); return; }
     if (base === 'rm') { termLine('rm: demo terminal — real fayllar o\'chirilmaydi', 'error'); return; }
-    if (base === 'chmod' || base === 'chown' || base === 'mount' || base === 'umount' || base === 'kill' || base === 'systemctl') { termText('[' + base + '] demo: command recognized. Real system is not modified.', 'accent'); return; }
+    if (base === 'chmod' || base === 'chown' || base === 'mount' || base === 'umount' || base === 'kill') { termText('[' + base + '] demo: command recognized. Real system is not modified.', 'accent'); return; }
     if (base === 'exit' || base === 'logout') { termText('logout (demo terminal) — sahifani yopish shart emas :)', 'dim'); return; }
 
     // site functions

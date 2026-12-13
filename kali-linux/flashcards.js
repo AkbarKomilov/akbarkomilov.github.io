@@ -245,7 +245,8 @@
       if (cat !== 'all' && cmd.category !== cat) return false;
       if (status === 'due') {
         var rec = progress[cmd.id];
-        if (!(rec && Number(rec.due) <= now)) return false;
+        /* Yangi (hali ko'rilmagan) kartalar ham bugun takrorlashga kiradi */
+        if (rec && Number(rec.due) > now) return false;
       } else if (status !== 'all' && statusOf(cmd.id) !== status) {
         return false;
       }

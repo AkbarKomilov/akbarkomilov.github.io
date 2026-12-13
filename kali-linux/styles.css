@@ -2039,6 +2039,26 @@ body::after { z-index: -1 !important; mix-blend-mode: normal !important; opacity
 .mobile-faq__item summary { cursor:pointer; padding:14px 0; font-weight:600; color:#fff; }
 .mobile-faq__item p { margin:0 0 14px; color:var(--muted,#b7b7b7); line-height:1.7; font-size:14px; }
 .mobile-verify .code-block { margin:0; }
+/* Kod bloklari keng ekranda ham sahifani cho'zib yubormasin */
+.code-block {
+  margin: 14px 0;
+  padding: 14px 16px;
+  background: var(--bg, #0b0b0b);
+  border: 1px solid var(--line, #2a2a2a);
+  border-radius: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.code-block code {
+  display: block;
+  color: var(--green, #4ade80);
+  font: 12.5px/1.65 var(--mono, monospace);
+  white-space: pre;
+}
+@media (max-width: 600px) {
+  .mobile-faq__item code { white-space: normal; overflow-wrap: anywhere; }
+}
 @media (max-width: 900px) { .mobile-tools-grid { grid-template-columns: 1fr; } }
 
 /* Quiz controls */
@@ -2049,3 +2069,15 @@ body::after { z-index: -1 !important; mix-blend-mode: normal !important; opacity
 .quiz-control--check input { accent-color:#ef3b2c; }
 .quiz-explain { display:block; margin-top:8px; color:var(--muted,#b7b7b7); font-size:13px; line-height:1.6; }
 @media (max-width: 700px){ .quiz-control select{ min-width: 0; width:100%; } .quiz-control{ width:100%; } .quiz-control--check{ width:auto; } }
+
+/* Telefon ekranida jadval/karta va kod misollari sahifani cho'zmasin */
+@media (max-width: 700px) {
+  .stage-top { flex-wrap: wrap; padding: 18px; }
+  .stage-body { min-width: 0; }
+  .stage-actions { flex-wrap: wrap; }
+  .cheat-table { table-layout: fixed; }
+  .cheat-table td { padding: 10px 10px; }
+  .cheat-table td:first-child { width: 40%; }
+  .cheat-table__name { white-space: normal; overflow-wrap: anywhere; }
+  .cheat-example, .cheat-table code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+}

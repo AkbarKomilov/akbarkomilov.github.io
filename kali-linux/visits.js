@@ -156,6 +156,30 @@
     });
   }
 
+  /* Mamlakatni tashqi API'siz, brauzer ma'lumotlaridan aniqlaymiz:
+     bu tezroq, maxfiyroq va tarmoq xatolari (429/timeout) chiqmaydi. */
+  function localCountry() {
+    var tzMap = {
+      'Asia/Tashkent': 'UZ', 'Asia/Samarkand': 'UZ', 'Asia/Bukhara': 'UZ',
+      'Asia/Almaty': 'KZ', 'Asia/Bishkek': 'KG', 'Asia/Dushanbe': 'TJ',
+      'Asia/Ashgabat': 'TM', 'Asia/Baku': 'AZ', 'Asia/Yerevan': 'AM',
+      'Asia/Tbilisi': 'GE', 'Europe/Moscow': 'RU', 'Europe/Istanbul': 'TR',
+      'Asia/Dubai': 'AE', 'Asia/Karachi': 'PK', 'Asia/Kolkata': 'IN',
+      'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'Asia/Shanghai': 'CN',
+      'Europe/London': 'GB', 'Europe/Berlin': 'DE', 'Europe/Paris': 'FR',
+      'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US',
+      'America/Los_Angeles': 'US', 'Australia/Sydney': 'AU'
+    };
+    var tz = '';
+    try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+    if (tz && tzMap[tz]) return tzMap[tz];
+    var lang = '';
+    try { lang = String(navigator.language || ''); } catch (e) {}
+    var m = lang.toUpperCase().match(/[-_]([A-Z]{2})$/);
+    if (m && m[1] !== 'XX') return m[1];
+    return 'XX';
+  }
+
   function countryCode(done) {
     var cached = store(COUNTRY_KEY);
     var ttl = cached && cached.ttl ? cached.ttl : 7 * 864e5;
@@ -167,10 +191,13 @@
       store(COUNTRY_KEY, { code: code, at: Date.now(), ttl: valid ? 7 * 864e5 : 6e5 });
       done(code);
     }
+    /* Ixtiyoriy: agar sayt egasi aniqroq geo-API yoqmoqchi bo'lsa */
+    var cfg = window.SITE_CONFIG || {};
+    if (cfg.useGeoApi !== true) { finish(localCountry()); return; }
     function fallback() {
       getJson('https://ipwho.is/', 5000).then(function (j) {
         finish(j && (j.country_code || j.country));
-      }).catch(function () { finish('XX'); });
+      }).catch(function () { finish(localCountry()); });
     }
     getJson('https://ipapi.co/json/', 5000).then(function (j) {
       var code = j && (j.country_code || j.country);

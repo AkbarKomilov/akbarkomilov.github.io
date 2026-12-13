@@ -824,9 +824,15 @@
         if (ghostOpen) {
           if (k === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); ghostIndex = Math.min(ghostItems.length - 1, ghostIndex + 1); renderGhostActive(); return; }
           if (k === 'ArrowUp') { e.preventDefault(); e.stopImmediatePropagation(); ghostIndex = Math.max(0, ghostIndex - 1); renderGhostActive(); return; }
-          if (k === 'Enter' || k === 'Tab') {
-            if (ghostIndex >= 0 || ghostItems.length) { e.preventDefault(); e.stopImmediatePropagation(); applyGhost(ghostIndex >= 0 ? ghostIndex : 0); return; }
+          if (k === 'Tab') {
+            e.preventDefault(); e.stopImmediatePropagation(); applyGhost(ghostIndex >= 0 ? ghostIndex : 0); return;
           }
+          /* Enter faqat aniq tanlangan (strelka bilan) taklifni qabul qiladi.
+             Aks holda yozilgan buyruq o'zi bajariladi (masalan `ss` → `ssh` bo'lib qolmasin). */
+          if (k === 'Enter' && ghostIndex >= 0) {
+            e.preventDefault(); e.stopImmediatePropagation(); applyGhost(ghostIndex); return;
+          }
+          if (k === 'Enter') { closeGhost(); }
           if (k === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeGhost(); return; }
         }
 
