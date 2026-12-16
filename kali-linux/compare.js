@@ -5,6 +5,7 @@
 
   var KEY = 'kali_compare';
   var LANGS = ['uz', 'ru', 'en'];
+  var urlSynced = false;
 
   function $(sel) { return document.querySelector(sel); }
   function byId(id) { return document.getElementById(id); }
@@ -56,10 +57,11 @@
     } catch (e) { /* private mode */ }
     return null;
   }
-  function chosen() {
+  function chosen(preferUrl) {
+    var fromUrl = preferUrl ? readUrlPair() : null;
     var saved = store();
-    var left = saved && saved.left && find(saved.left) ? saved.left : '';
-    var right = saved && saved.right && find(saved.right) ? saved.right : '';
+    var left = (fromUrl && fromUrl.left) || (saved && saved.left && find(saved.left) ? saved.left : '');
+    var right = (fromUrl && fromUrl.right) || (saved && saved.right && find(saved.right) ? saved.right : '');
     var list = commands();
     if (!left) left = find('ls') ? 'ls' : (list[0] && list[0].id);
     if (!right) right = find('grep') ? 'grep' : (list[1] && list[1].id);
@@ -70,6 +72,62 @@
     return { left: left || '', right: right || '' };
   }
   function save(left, right) { store({ left: left, right: right }); }
+
+  function readUrlPair() {
+    try {
+      var u = new URL(location.href);
+      var q = u.searchParams.get('cmp') || '';
+      if (!q && location.hash.indexOf('#compare=') === 0) q = location.hash.slice(9);
+      if (!q) return null;
+      var parts = q.split(/[,:+|]/).map(function (x) { return decodeURIComponent(x.trim()); }).filter(Boolean);
+      if (parts.length < 2) return null;
+      var left = find(parts[0]) ? parts[0] : (find(parts[0].toLowerCase()) ? parts[0].toLowerCase() : '');
+      var right = find(parts[1]) ? parts[1] : (find(parts[1].toLowerCase()) ? parts[1].toLowerCase() : '');
+      if (left && right && left !== right) return { left: left, right: right };
+    } catch (e) {}
+    return null;
+  }
+
+  function writeUrlPair(left, right) {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('cmp', left + ',' + right);
+      var hash = location.hash || '';
+      // Boshqa hashlarni (masalan #cmd=...) buzmaymiz.
+      history.replaceState(null, '', u.pathname + u.search + hash);
+    } catch (e) {}
+  }
+
+  function setPair(leftId, rightId) {
+    var left = byId('cmpLeft');
+    var right = byId('cmpRight');
+    if (left && find(leftId)) left.value = leftId;
+    if (right && find(rightId)) right.value = rightId;
+    save(left ? left.value : leftId, right ? right.value : rightId);
+    render(false, true);
+  }
+
+  function compareWith(id) {
+    var cmd = find(id);
+    if (!cmd) return;
+    var pick = chosen();
+    var left = pick.left;
+    var right = pick.right;
+    if (left === cmd.id) { render(); return; }
+    if (right === cmd.id) { right = left; left = cmd.id; }
+    else { right = left; left = cmd.id; }
+    if (left === right) {
+      var other = commands().filter(function (c) { return c && c.id !== left; })[0];
+      if (other) right = other.id;
+    }
+    setPair(left, right);
+    var section = byId('compare');
+    if (section) {
+      var reduce = false;
+      try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+      section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
 
   function fillSelects() {
     var left = byId('cmpLeft');
@@ -106,7 +164,7 @@
     }
     left.innerHTML = html;
     right.innerHTML = html;
-    var pick = chosen();
+    var pick = chosen(true);
     left.value = pick.left;
     right.value = pick.right;
   }
@@ -152,17 +210,33 @@
     '</article>';
   }
 
-  function render() {
+  function diffSummary(left, right) {
+    var rows = [
+      { k: t('cmpOptions'), a: (left.options || []).length, b: (right.options || []).length },
+      { k: t('cmpExamples'), a: (left.examples || []).length, b: (right.examples || []).length },
+      { k: t('cmpTags'), a: (left.tags || []).length, b: (right.tags || []).length }
+    ];
+    return '<div class="cmp-diff">' + rows.map(function (r) {
+      var mark = r.a === r.b ? '=' : (r.a > r.b ? '>' : '<');
+      return '<span class="cmp-diff__item"><b>' + esc(r.k) + '</b> ' + r.a + ' ' + mark + ' ' + r.b + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function render(preferUrl, syncUrl) {
     var host = byId('cmpResult');
     if (!host) return;
-    var pick = chosen();
+    var leftEl = byId('cmpLeft');
+    var rightEl = byId('cmpRight');
+    var pick = (preferUrl || !leftEl || !leftEl.value) ? chosen(preferUrl) : { left: leftEl.value, right: rightEl.value };
     var left = find(pick.left);
     var right = find(pick.right);
     if (!left || !right) {
       host.innerHTML = '<div class="cmp-empty">' + esc(t('cmpEmpty')) + '</div>';
       return;
     }
-    host.innerHTML = '<div class="cmp-grid">' + cardHtml(left) + cardHtml(right) + '</div>';
+    save(left.id, right.id);
+    if (syncUrl || urlSynced) { urlSynced = true; writeUrlPair(left.id, right.id); }
+    host.innerHTML = diffSummary(left, right) + '<div class="cmp-grid">' + cardHtml(left) + cardHtml(right) + '</div>';
   }
 
   function applyLabels() {
@@ -197,27 +271,38 @@
     if (left) left.value = a.id;
     if (right) right.value = b.id;
     save(a.id, b.id);
-    render();
+    render(false, true);
   }
 
   function init() {
     if (!byId('cmpResult')) return;
+    var hadUrl = !!readUrlPair();
+    urlSynced = hadUrl;
     fillSelects();
     applyLabels();
-    render();
+    render(true, hadUrl);
 
     var left = byId('cmpLeft');
     var right = byId('cmpRight');
     var swap = byId('cmpSwap');
     var random = byId('cmpRandom');
+    var copyLink = byId('cmpCopyLink');
 
     if (left) left.addEventListener('change', function () {
       save(this.value, right ? right.value : '');
-      render();
+      render(false, true);
     });
     if (right) right.addEventListener('change', function () {
       save(left ? left.value : '', this.value);
-      render();
+      render(false, true);
+    });
+    if (copyLink) copyLink.addEventListener('click', function () {
+      var pick = chosen();
+      var url = location.origin + location.pathname + '?cmp=' + encodeURIComponent(pick.left) + ',' + encodeURIComponent(pick.right) + '#compare';
+      var done = function (ok) { try { if (window.KaliCommon && window.KaliCommon.toast) window.KaliCommon.toast(ok ? (t('copied') !== 'copied' ? t('copied') : 'Copied') : url); } catch (e) {} };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }).catch(function () { done(false); });
+      } else { done(false); }
     });
     if (swap) swap.addEventListener('click', function () {
       if (!left || !right) return;
@@ -225,14 +310,27 @@
       left.value = right.value;
       right.value = tmp;
       save(left.value, right.value);
-      render();
+      render(false, true);
     });
     if (random) random.addEventListener('click', randomPair);
 
     document.addEventListener('langchange', function () {
       fillSelects();
       applyLabels();
-      render();
+      render(false, urlSynced);
+    });
+
+    window.KaliCompare = { compareWith: compareWith, setPair: setPair };
+
+    window.addEventListener('hashchange', function () {
+      var pair = readUrlPair();
+      if (pair) {
+        urlSynced = true;
+        if (left) left.value = pair.left;
+        if (right) right.value = pair.right;
+        save(pair.left, pair.right);
+        render(false, true);
+      }
     });
   }
 

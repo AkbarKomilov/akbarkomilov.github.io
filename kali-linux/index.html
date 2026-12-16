@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23ef3b2c'/%3E%3Cpath d='M20 14v36M20 32l22-18M20 32l22 18' fill='none' stroke='white' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://kvdb.io https://ipapi.co https://ipwho.is https://api.qrserver.com; base-uri 'self'; form-action 'self'">
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=30">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="quiz.css">
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="fun.css">
   <link rel="stylesheet" href="topcopy.css">
   <link rel="stylesheet" href="terminal-pro.css">
-  <link rel="stylesheet" href="compare.css?v=1">
+  <link rel="stylesheet" href="compare.css?v=2">
   <link rel="stylesheet" href="goals.css?v=13">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ef3b2c">
@@ -578,7 +578,9 @@ sha256sum -c SHA256SUMS 2>/dev/null | grep pinephonepro</code></pre>
             <select id="cmpRight" data-cmp-aria="second" aria-label="Ikkinchi buyruq"></select>
           </label>
           <button type="button" class="btn btn--red btn--sm" id="cmpRandom" data-cmp="random">Tasodifiy juftlik</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="cmpCopyLink" data-cmp="copyLink">Havolani nusxalash</button>
         </div>
+        <p class="cmp-hint" id="cmpHint" data-cmp="hint">Maslahat: buyruq kartasidagi ⇄ tugmasi orqali ham taqqoslashga yuborishingiz mumkin.</p>
         <div class="cmp-result" id="cmpResult" aria-live="polite"></div>
       </div>
     </section>
@@ -794,17 +796,17 @@ sha256sum -c SHA256SUMS 2>/dev/null | grep pinephonepro</code></pre>
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
   <button type="button" class="to-top" id="toTop" data-i18n-title="toTopHint" aria-label="↑" title="Yuqoriga">↑</button>
 
-  <script defer src="i18n.js?v=26"></script>
+  <script defer src="i18n.js?v=27"></script>
   <script defer src="common.js"></script>
   <script defer src="visits.js?v=3"></script>
   <script defer src="feedback.js"></script>
   <script defer src="effects.js"></script>
-  <script defer src="app.js?v=27"></script>
+  <script defer src="app.js?v=28"></script>
   <script defer src="mobile.js?v=2"></script>
   <script defer src="stats-plus.js"></script>
   <script defer src="ux.js?v=19"></script>
-  <script defer src="terminal-pro.js?v=3"></script>
-  <script defer src="compare.js?v=1"></script>
+  <script defer src="terminal-pro.js?v=4"></script>
+  <script defer src="compare.js?v=2"></script>
   <script defer src="leaderboard.js"></script>
   <script defer src="quiz-plus.js"></script>
   <script defer src="visuals.js"></script>

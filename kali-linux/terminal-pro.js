@@ -491,7 +491,7 @@
     }
 
     var HANDLED = {};
-    ['grep','awk','sed','find','wc','head','tail','sort','uniq','cut','tr','tee','mkdir','touch','rm','cp','mv','chmod','chown','df','du','free','ps','top','kill','ping','ss','ip','ifconfig','whois','nslookup','man','python3','git','tar','unzip','zip','service','crontab','uptime','env','export','alias','clear','help','?','history','download','save'].forEach(function (k) { HANDLED[k] = true; });
+    ['grep','awk','sed','find','wc','head','tail','sort','uniq','cut','tr','tee','mkdir','touch','rm','cp','mv','chmod','chown','df','du','free','ps','top','kill','ping','ss','ip','ifconfig','whois','nslookup','man','python3','git','tar','unzip','zip','service','crontab','uptime','env','export','alias','clear','help','?','history','download','save','export'].forEach(function (k) { HANDLED[k] = true; });
 
     function isHandled(raw) {
       var tks = tokenize(raw);
@@ -523,7 +523,7 @@
         if (body) body.innerHTML = '';
         return;
       }
-      if (base === 'download' || base === 'save') { downloadTranscript(); return; }
+      if (base === 'download' || base === 'save' || base === 'export') { downloadTranscript(); return; }
       if (base === 'help' || base === '?') { printHelp(); return; }
       if (base === 'history') {
         if (!pHistory.length) { addText('(empty history)', 'dim'); return; }

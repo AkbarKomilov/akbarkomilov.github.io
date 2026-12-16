@@ -268,6 +268,7 @@
         '</div>' +
         '<div class="cmd-row__actions">' +
           '<button type="button" class="mini-btn' + (isFav ? ' is-fav' : '') + '" data-fav="' + esc(c.id) + '" title="' + esc(t('save')) + '">' + (isFav ? '★' : '☆') + '</button>' +
+          '<button type="button" class="mini-btn" data-term-fill="' + esc((c.examples && c.examples[0] && c.examples[0].cmd) || c.syntax || c.name) + '" title="' + esc(t('tryTerminal')) + '">⌨</button>' +
           '<button type="button" class="mini-btn" data-copy="' + esc(c.syntax || c.name) + '" title="' + esc(t('copy')) + '">⧉</button>' +
           '<button type="button" class="mini-btn mini-btn--red" data-open="' + esc(c.id) + '">' + esc(t('details')) + '</button>' +
         '</div></div>';
@@ -744,7 +745,7 @@
     }
     if (base === 'version' || base === 'about') {
       termText('Kali Linux Command Reference — web demo terminal', 'accent');
-      termText('Commands: ' + commands().length + ' | Lang: ' + lang().toUpperCase() + ' | Version: v41', 'ok');
+      termText('Commands: ' + commands().length + ' | Lang: ' + lang().toUpperCase() + ' | Version: v42', 'ok');
       return;
     }
     if (base === 'man') {
@@ -1165,6 +1166,7 @@
 
       '<div class="modal-actions">' +
         '<button type="button" class="btn btn--ghost" data-copy-link="' + esc(c.id) + '" title="' + esc(t('copyLink')) + '">🔗 ' + esc(t('copyLink')) + '</button>' +
+        '<button type="button" class="btn btn--ghost" data-compare="' + esc(c.id) + '">⇄ ' + esc(t('navCompare')) + '</button>' +
         '<button type="button" class="btn btn--ghost" data-fav="' + esc(c.id) + '">' + (isFav ? '★' : '☆') + ' ' + esc(t('save')) + '</button>' +
         '<button type="button" class="btn btn--ghost" data-term-fill="' + esc((c.examples && c.examples[0] && c.examples[0].cmd) || syntax) + '">⌨ ' + esc(t('tryTerminal')) + '</button>' +
         '<button type="button" class="btn btn--red" data-copy="' + esc(syntax) + '">' + COPY_ICON + ' ' + esc(t('copy')) + '</button>' +
@@ -1334,6 +1336,18 @@
       if (historyClear) {
         store(SEARCH_KEY, []);
         renderSearchHistory();
+        return;
+      }
+      var cmpBtn = e.target.closest('[data-compare]');
+      if (cmpBtn) {
+        var cmpId = cmpBtn.getAttribute('data-compare');
+        closeModal();
+        if (window.KaliCompare && typeof window.KaliCompare.compareWith === 'function') {
+          window.KaliCompare.compareWith(cmpId);
+        } else {
+          location.hash = '#compare';
+          try { localStorage.setItem('kali_compare', JSON.stringify({ left: cmpId, right: (JSON.parse(localStorage.getItem('kali_compare')||'{}').left)||'grep' })); } catch (e) {}
+        }
         return;
       }
       var exCopy = e.target.closest('[data-example-copy]');
